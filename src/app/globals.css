@@ -1,26 +1,261 @@
+/* src/app/globals.css */
 @import "tailwindcss";
+@import "tw-animate-css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
 
-@theme inline {
+/* ============================================================
+   TAILWIND v4 THEME — Neo-Brutalism Design Tokens
+   (Based on neobrutalism.dev & Figma Neo-Brutalism UI Library)
+   ============================================================ */
+@theme {
+  --font-heading: var(--font-archivo-black), sans-serif;
+  --font-body:    var(--font-plus-jakarta-sans), sans-serif;
+  --font-base:    var(--font-plus-jakarta-sans), sans-serif;
+
+  --color-main: var(--main);
+  --color-main-foreground: var(--main-foreground);
   --color-background: var(--background);
+  --color-secondary-background: var(--secondary-background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-border: var(--border);
+  --color-overlay: var(--overlay);
+  --color-ring: var(--ring);
+
+  /* Signature Neo-Brutalist Palette */
+  --color-nb-yellow:   #FEF08A;
+  --color-nb-mint:     #B8F5E6;
+  --color-nb-coral:    #FFD6CC;
+  --color-nb-lavender: #E8D5FF;
+  --color-nb-sky:      #BAE6FD;
+  --color-nb-peach:    #FFE5B4;
+  --color-nb-rose:     #FFD6E0;
+  --color-nb-lime:     #D4F5C4;
+
+  /* Standard Border Radii: subtle 5px gives polished component-library feel */
+  --radius-base: 5px;
+  --radius-lg: 8px;
+  --radius-sm: 3px;
+
+  /* Spacing offsets for tactile neobrutalism buttons */
+  --spacing-boxShadowX: 4px;
+  --spacing-boxShadowY: 4px;
+  --spacing-reverseBoxShadowX: -4px;
+  --spacing-reverseBoxShadowY: -4px;
+
+  /* Hard Drop Shadows — Zero Blur */
+  --shadow-shadow: 4px 4px 0px 0px #000000;
+  --shadow-sm:     2px 2px 0px 0px #000000;
+  --shadow-nav:    4px 4px 0px 0px #000000;
+  --shadow-lg:     6px 6px 0px 0px #000000;
+  --shadow-xl:     8px 8px 0px 0px #000000;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* ============================================================
+   DESIGN TOKENS & SYSTEM VARIABLES
+   ============================================================ */
+:root {
+  color-scheme: light;
+
+  /* Neo-brutalist Radius & Offsets */
+  --border-radius: 5px;
+  --box-shadow-x: 4px;
+  --box-shadow-y: 4px;
+  --reverse-box-shadow-x: -4px;
+  --reverse-box-shadow-y: -4px;
+
+  /* Core colors */
+  --main: #FEF08A;               /* Signature Yellow */
+  --main-foreground: #000000;
+  --background: #FFFFFF;
+  --secondary-background: #FFFFFF;
+  --foreground: #000000;
+  --border: #000000;
+  --ring: #000000;
+  --overlay: rgba(0, 0, 0, 0.8);
+  --shadow: 4px 4px 0px 0px #000000;
+
+  /* Signature Neo-Brutalist Palette */
+  --nb-yellow:   #FEF08A;   /* Primary accent */
+  --nb-mint:     #B8F5E6;   /* Mint / Berlangsung */
+  --nb-coral:    #FFD6CC;   /* Warning / Biaya */
+  --nb-lavender: #E8D5FF;   /* Bagan / Bracket */
+  --nb-sky:      #BAE6FD;   /* Kategori / Info */
+  --nb-peach:    #FFE5B4;   /* Unggulan / Seed */
+  --nb-rose:     #FFD6E0;   /* Error / Danger */
+  --nb-lime:     #D4F5C4;   /* Lunas / Verified */
+
+  /* shadcn compat tokens */
+  --card: #FFFFFF;
+  --card-foreground: #000000;
+  --popover: #FFFFFF;
+  --popover-foreground: #000000;
+  --primary: #FEF08A;
+  --primary-foreground: #000000;
+  --secondary: #FFFFFF;
+  --secondary-foreground: #000000;
+  --muted: #F3F4F6;
+  --muted-foreground: #4B5563;
+  --accent: #FEF08A;
+  --accent-foreground: #000000;
+  --destructive: #FFD6E0;
+  --destructive-foreground: #000000;
+  --input: #000000;
+  --radius: 5px;
+
+  --sidebar: #FFFFFF;
+  --sidebar-foreground: #000000;
+  --sidebar-primary: #FEF08A;
+  --sidebar-primary-foreground: #000000;
+  --sidebar-accent: #FEF08A;
+  --sidebar-accent-foreground: #000000;
+  --sidebar-border: #000000;
+  --sidebar-ring: #000000;
+}
+
+/* ============================================================
+   BASE STYLES
+   ============================================================ */
+@layer base {
+  * {
+    border-color: var(--color-border, #000000);
+  }
+
+  body {
+    @apply bg-white text-black font-body antialiased;
+  }
+
+  h1, h2 {
+    @apply font-heading text-black;
+  }
+
+  h3, h4, h5, h6 {
+    @apply font-body font-bold text-black;
+  }
+
+  *:focus-visible {
+    outline: 2px solid #000000;
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* ============================================================
+   NEO-BRUTALISM UTILITIES (SHADCN SPEC & FIGMA TOKENS)
+   ============================================================ */
+@layer utilities {
+  .rounded-base {
+    border-radius: 5px;
+  }
+
+  /* Hard Drop Shadows — Zero Blur */
+  .nb-shadow-sm  { box-shadow: 2px 2px 0px 0px #000000; }
+  .nb-shadow     { box-shadow: 4px 4px 0px 0px #000000; }
+  .nb-shadow-lg  { box-shadow: 6px 6px 0px 0px #000000; }
+  .nb-shadow-xl  { box-shadow: 8px 8px 0px 0px #000000; }
+
+  /* Tactile Button Press / Hover Shift */
+  .nb-hover-shift {
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .nb-hover-shift:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0px 0px #000000;
+  }
+  .nb-hover-shift:active {
+    transform: translate(4px, 4px);
+    box-shadow: none;
+  }
+
+  /* Neo-Brutalism Component Classes */
+  .nb-card {
+    border: 2px solid #000000;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+
+  .nb-card-sm {
+    border: 2px solid #000000;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    box-shadow: 2px 2px 0px 0px #000000;
+  }
+
+  .nb-btn {
+    border: 2px solid #000000;
+    border-radius: 5px;
+    font-weight: 700;
+    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 3px 3px 0px 0px #000000;
+    cursor: pointer;
+    user-select: none;
+  }
+  .nb-btn:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 1px 1px 0px 0px #000000;
+  }
+  .nb-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow: none;
+  }
+
+  .nb-badge {
+    border: 2px solid #000000;
+    border-radius: 5px;
+    font-family: var(--font-heading), sans-serif;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    box-shadow: 2px 2px 0px 0px #000000;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding: 0.125rem 0.5rem;
+  }
+
+  .nb-input {
+    border: 2px solid #000000;
+    border-radius: 5px;
+    background-color: #FFFFFF;
+    box-shadow: 2px 2px 0px 0px #000000;
+    transition: all 0.15s ease;
+  }
+  .nb-input:focus {
+    outline: none;
+    box-shadow: 4px 4px 0px 0px #000000;
+  }
+
+  /* Architectural Grid Backgrounds */
+  .bg-grid-pattern {
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.08) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(0, 0, 0, 0.08) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+
+  .bg-grid-pattern-dense {
+    background-image: linear-gradient(to right, rgba(0, 0, 0, 0.06) 1px, transparent 1px),
+                      linear-gradient(to bottom, rgba(0, 0, 0, 0.06) 1px, transparent 1px);
+    background-size: 20px 20px;
+  }
+
+  .bg-dots-pattern {
+    background-image: radial-gradient(rgba(0, 0, 0, 0.12) 1.5px, transparent 1.5px);
+    background-size: 24px 24px;
+  }
+
+  /* Backward alias */
+  .glass-card {
+    border: 2px solid #000000;
+    border-radius: 5px;
+    box-shadow: 4px 4px 0px 0px #000000;
+    background: #FFFFFF;
+  }
 }
+
+/* ============================================================
+   SCROLLBAR — Neo-brutalism Style
+   ============================================================ */
+::-webkit-scrollbar       { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: #F5F5F5; border-left: 2px solid #000000; }
+::-webkit-scrollbar-thumb { background: #000000; border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #333333; }

@@ -1,0 +1,557 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider        = "prisma-client-js"
+  previewFeatures = ["relationJoins"]
+}
+
+datasource db {
+  provider  = "postgresql"
+  url       = env("DATABASE_URL")
+  directUrl = env("DIRECT_URL")
+}
+
+// ============================================================
+// ENUMS
+// ============================================================
+
+enum UserRole {
+  SUPER_ADMIN
+  ADMIN
+  OPERATOR
+}
+
+enum TournamentStatus {
+  DRAFT
+  ACTIVE
+  COMPLETED
+  ARCHIVED
+}
+
+enum TournamentCategory {
+  PUTRA
+  PUTRI
+  CAMPURAN
+}
+
+enum SportType {
+  VOLLEYBALL
+  BADMINTON
+  FUTSAL
+  BASKETBALL
+  TABLE_TENNIS
+  CUSTOM
+}
+
+enum PaymentStatus {
+  UNPAID
+  PENDING_VERIFICATION
+  PAID
+  WAIVED
+  REJECTED
+}
+
+enum PaymentMethod {
+  TRANSFER
+  CASH
+  EWALLET
+  OTHER
+}
+
+enum BracketStatus {
+  DRAFT
+  GENERATED
+  LOCKED
+  PUBLISHED
+}
+
+enum MatchStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  POSTPONED
+  CANCELLED
+}
+
+enum ConstraintType {
+  SEPARATE_BRACKET_HALF
+  SEPARATE_GROUP
+  SEPARATE_FIRST_ROUND
+  SPECIFIC_MATCHUP_BAN
+  MINIMUM_ROUND_DISTANCE
+  SEEDING_POSITION
+}
+
+enum ConstraintPriority {
+  HARD
+  SOFT
+}
+
+enum ConstraintScope {
+  PARENT_CLUB
+  REGION
+  ORGANIZATION
+  CUSTOM
+}
+
+enum VerificationStatus {
+  UNVERIFIED
+  VERIFIED
+  REJECTED
+}
+
+enum AuditAction {
+  CREATE
+  UPDATE
+  DELETE
+  DRAW_EXECUTED
+  DRAW_LOCKED
+  DRAW_UNLOCKED
+  SCORE_SUBMITTED
+  SCORE_UPDATED
+  SCORE_CONFIRMED
+  PAYMENT_UPDATED
+  PAYMENT_VERIFIED
+  PAYMENT_REJECTED
+  BRACKET_PUBLISHED
+  EXPENSE_CREATED
+  EXPENSE_UPDATED
+  EXPENSE_DELETED
+  INCOME_CREATED
+  INCOME_UPDATED
+  INCOME_DELETED
+}
+
+enum ExpenseCategory {
+  VENUE_EQUIPMENT
+  REFEREE_OFFICIAL
+  CONSUMPTION_LOGISTICS
+  PRIZE_TROPHY
+  PRINTING_BANNER
+  MEDICAL_FIRST_AID
+  OTHER
+}
+
+enum IncomeCategory {
+  SPONSORSHIP
+  DONATION
+  GOVERNMENT_GRANT
+  TICKET_SALES
+  MERCHANDISE_BOOTH
+  OTHER
+}
+
+// ============================================================
+// MODELS
+// ============================================================
+
+model User {
+  id             String    @id @default(uuid())
+  supabaseAuthId String    @unique @map("supabase_auth_id")
+  email          String    @unique
+  fullName       String    @map("full_name")
+  role           UserRole  @default(OPERATOR)
+  avatarUrl      String?   @map("avatar_url")
+  isActive       Boolean   @default(true) @map("is_active")
+  lastLoginAt    DateTime? @map("last_login_at")
+  createdById    String?   @map("created_by")
+  createdAt      DateTime  @default(now()) @map("created_at")
+  updatedAt      DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  createdBy       User?           @relation("UserCreator", fields: [createdById], references: [id])
+  createdUsers    User[]          @relation("UserCreator")
+  tournaments     Tournament[]
+  clubs           Club[]          @relation("ClubCreator")
+  teams           Team[]          @relation("TeamCreator")
+  drawConfigs     DrawConfig[]    @relation("ExecutedBy")
+  drawConfigLocks DrawConfig[]    @relation("LockedBy")
+  matchConfirms   BracketMatch[]
+  paymentVerifies RegistrationPayment[]
+  recordedExpenses TournamentExpense[] @relation("ExpenseRecorder")
+  recordedIncomes  TournamentIncome[]  @relation("IncomeRecorder")
+  auditLogs       AuditLog[]
+
+  @@map("users")
+}
+
+model Tournament {
+  id                    String             @id @default(uuid())
+  name                  String
+  slug                  String             @unique
+  logoUrl               String?            @map("logo_url")
+  category              TournamentCategory @default(PUTRA)
+  sportType             SportType          @default(VOLLEYBALL) @map("sport_type")
+  sportSettings         Json?              @map("sport_settings")
+  location              String?
+  venueName             String?            @map("venue_name")
+  startDate             DateTime?          @map("start_date") @db.Date
+  endDate               DateTime?          @map("end_date") @db.Date
+  organizerName         String?            @map("organizer_name")
+  organizerContact      String?            @map("organizer_contact")
+  courtCount            Int                @default(1) @map("court_count")
+  status                TournamentStatus   @default(DRAFT)
+  isRegistrationOpen    Boolean            @default(true) @map("is_registration_open")
+  registrationFee       Decimal            @default(0) @map("registration_fee") @db.Decimal(12, 2)
+  requirePaymentForDraw Boolean            @default(false) @map("require_payment_for_draw")
+  bestOf                Int                @default(3) @map("best_of")
+  pointsPerSet          Int                @default(25) @map("points_per_set")
+  pointsFinalSet        Int                @default(15) @map("points_final_set")
+  deuceEnabled          Boolean            @default(true) @map("deuce_enabled")
+  enableThirdPlace      Boolean            @default(false) @map("enable_third_place")
+  isPublished           Boolean            @default(false) @map("is_published")
+  description           String?
+  createdById           String?            @map("created_by")
+  createdAt             DateTime           @default(now()) @map("created_at")
+  updatedAt             DateTime           @updatedAt @map("updated_at")
+  deletedAt             DateTime?          @map("deleted_at")
+
+  // Relations
+  createdBy       User?             @relation(fields: [createdById], references: [id])
+  tournamentTeams TournamentTeam[]
+  brackets        Bracket[]
+  groups          Group[]
+  drawConfigs     DrawConfig[]
+  expenses        TournamentExpense[]
+  otherIncomes    TournamentIncome[]
+
+  @@map("tournaments")
+}
+
+model Club {
+  id          String    @id @default(uuid())
+  name        String
+  shortName   String?   @map("short_name")
+  logoUrl     String?   @map("logo_url")
+  region      String?
+  description String?
+  createdById String?   @map("created_by")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  // Relations
+  createdBy   User?     @relation("ClubCreator", fields: [createdById], references: [id])
+  teams       Team[]
+
+  @@map("clubs")
+}
+
+model Team {
+  id          String    @id @default(uuid())
+  name        String
+  clubId      String?   @map("club_id")
+  groupName   String?   @map("group_name")
+  logoUrl     String?   @map("logo_url")
+  region      String?
+  captainName String?   @map("captain_name")
+  picName     String?   @map("pic_name")
+  picWhatsapp String?   @map("pic_whatsapp")
+  createdById String?   @map("created_by")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  updatedAt   DateTime  @updatedAt @map("updated_at")
+  deletedAt   DateTime? @map("deleted_at")
+
+  // Relations
+  club            Club?            @relation(fields: [clubId], references: [id])
+  createdBy       User?            @relation("TeamCreator", fields: [createdById], references: [id])
+  tournamentTeams TournamentTeam[]
+
+  @@map("teams")
+}
+
+model TournamentTeam {
+  id                 String             @id @default(uuid())
+  tournamentId       String             @map("tournament_id")
+  teamId             String             @map("team_id")
+  picName            String?            @map("pic_name")
+  picWhatsapp        String?            @map("pic_whatsapp")
+  picWhatsappAlt     String?            @map("pic_whatsapp_alt")
+  seedNumber         Int?               @map("seed_number")
+  verificationStatus VerificationStatus @default(UNVERIFIED) @map("verification_status")
+  paymentStatus      PaymentStatus      @default(UNPAID) @map("payment_status")
+  adminNotes         String?            @map("admin_notes")
+  registeredAt       DateTime           @default(now()) @map("registered_at")
+  createdAt          DateTime           @default(now()) @map("created_at")
+  updatedAt          DateTime           @updatedAt @map("updated_at")
+
+  // Relations
+  tournament    Tournament            @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  team          Team                  @relation(fields: [teamId], references: [id], onDelete: Cascade)
+  payments      RegistrationPayment[]
+  homeMatches   BracketMatch[]        @relation("HomeTeam")
+  awayMatches   BracketMatch[]        @relation("AwayTeam")
+  wonMatches    BracketMatch[]        @relation("WinnerTeam")
+  groupStandings GroupStanding[]
+  constraintsA  DrawConstraint[]      @relation("TeamA")
+  constraintsB  DrawConstraint[]      @relation("TeamB")
+  constraintsSeed DrawConstraint[]    @relation("SeedTeam")
+
+  @@unique([tournamentId, teamId])
+  @@map("tournament_teams")
+}
+
+model RegistrationPayment {
+  id               String        @id @default(uuid())
+  tournamentTeamId String        @map("tournament_team_id")
+  amount           Decimal       @default(0) @db.Decimal(12, 2)
+  paymentMethod    PaymentMethod? @map("payment_method")
+  paidAt           DateTime?     @map("paid_at")
+  referenceNumber  String?       @map("reference_number")
+  proofFileUrl     String?       @map("proof_file_url")
+  notes            String?
+  status           PaymentStatus @default(UNPAID)
+  verifiedById     String?       @map("verified_by")
+  verifiedAt       DateTime?     @map("verified_at")
+  rejectionReason  String?       @map("rejection_reason")
+  createdAt        DateTime      @default(now()) @map("created_at")
+  updatedAt        DateTime      @updatedAt @map("updated_at")
+
+  // Relations
+  tournamentTeam TournamentTeam @relation(fields: [tournamentTeamId], references: [id], onDelete: Cascade)
+  verifiedBy     User?          @relation(fields: [verifiedById], references: [id])
+
+  @@map("registration_payments")
+}
+
+model DrawConfig {
+  id               String    @id @default(uuid())
+  tournamentId     String    @map("tournament_id")
+  mode             String    @default("RANDOM_CONSTRAINED")
+  maxAttempts      Int       @default(1000) @map("max_attempts")
+  randomSeed       String?   @map("random_seed")
+  executedAt       DateTime? @map("executed_at")
+  executedById     String?   @map("executed_by")
+  isLocked         Boolean   @default(false) @map("is_locked")
+  lockedAt         DateTime? @map("locked_at")
+  lockedById       String?   @map("locked_by")
+  algorithmVersion String    @default("1.0") @map("algorithm_version")
+  resultSnapshot   Json?     @map("result_snapshot")
+  notes            String?
+  createdAt        DateTime  @default(now()) @map("created_at")
+  updatedAt        DateTime  @updatedAt @map("updated_at")
+
+  // Relations
+  tournament   Tournament       @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  executedBy   User?            @relation("ExecutedBy", fields: [executedById], references: [id])
+  lockedBy     User?            @relation("LockedBy", fields: [lockedById], references: [id])
+  constraints  DrawConstraint[]
+  brackets     Bracket[]
+
+  @@map("draw_configs")
+}
+
+model DrawConstraint {
+  id             String             @id @default(uuid())
+  drawConfigId   String             @map("draw_config_id")
+  constraintType ConstraintType     @map("constraint_type")
+  priority       ConstraintPriority @default(HARD)
+  scope          ConstraintScope    @default(PARENT_CLUB)
+  isEnabled      Boolean            @default(true) @map("is_enabled")
+  teamAId        String?            @map("team_a_id")
+  teamBId        String?            @map("team_b_id")
+  minRoundDistance Int?             @map("min_round_distance")
+  teamId         String?            @map("team_id")
+  targetPosition Int?               @map("target_position")
+  parameters     Json?
+  description    String?
+  createdAt      DateTime           @default(now()) @map("created_at")
+  updatedAt      DateTime           @updatedAt @map("updated_at")
+
+  // Relations
+  drawConfig DrawConfig      @relation(fields: [drawConfigId], references: [id], onDelete: Cascade)
+  teamA      TournamentTeam? @relation("TeamA", fields: [teamAId], references: [id], onDelete: Cascade)
+  teamB      TournamentTeam? @relation("TeamB", fields: [teamBId], references: [id], onDelete: Cascade)
+  seedTeam   TournamentTeam? @relation("SeedTeam", fields: [teamId], references: [id], onDelete: Cascade)
+
+  @@map("draw_constraints")
+}
+
+model Bracket {
+  id                  String        @id @default(uuid())
+  tournamentId        String        @map("tournament_id")
+  name                String        @default("Main Bracket")
+  bracketSize         Int           @map("bracket_size")
+  totalTeams          Int           @map("total_teams")
+  totalByes           Int           @default(0) @map("total_byes")
+  status              BracketStatus @default(DRAFT)
+  drawConfigId        String?       @map("draw_config_id")
+  isThirdPlaceEnabled Boolean       @default(false) @map("is_third_place_enabled")
+  winnerTeamId        String?       @map("winner_team_id")
+  runnerUpTeamId      String?       @map("runner_up_team_id")
+  thirdPlaceTeamId    String?       @map("third_place_team_id")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
+
+  // Relations
+  tournament Tournament     @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  drawConfig DrawConfig?    @relation(fields: [drawConfigId], references: [id])
+  matches    BracketMatch[]
+
+  @@map("brackets")
+}
+
+model BracketMatch {
+  id                  String      @id @default(uuid())
+  bracketId           String      @map("bracket_id")
+  groupId             String?     @map("group_id")
+  matchNumber         Int         @map("match_number")
+  round               Int
+  position            Int
+  homeTeamId          String?     @map("home_team_id")
+  awayTeamId          String?     @map("away_team_id")
+  winnerTeamId        String?     @map("winner_team_id")
+  isBye               Boolean     @default(false) @map("is_bye")
+  courtNumber         Int?        @map("court_number")
+  scheduledDate       DateTime?   @map("scheduled_date") @db.Date
+  scheduledTime       String?     @map("scheduled_time")
+  estimatedDurationMinutes Int?   @default(90) @map("estimated_duration_minutes")
+  status              MatchStatus @default(SCHEDULED)
+  homeSetsWon         Int         @default(0) @map("home_sets_won")
+  awaySetsWon         Int         @default(0) @map("away_sets_won")
+  nextMatchId         String?     @map("next_match_id")
+  nextMatchPosition   String?     @map("next_match_position")
+  isThirdPlaceMatch   Boolean     @default(false) @map("is_third_place_match")
+  loserNextMatchId    String?     @map("loser_next_match_id")
+  confirmedAt         DateTime?   @map("confirmed_at")
+  confirmedById       String?     @map("confirmed_by")
+  createdAt           DateTime    @default(now()) @map("created_at")
+  updatedAt           DateTime    @updatedAt @map("updated_at")
+
+  // Relations
+  bracket      Bracket         @relation(fields: [bracketId], references: [id], onDelete: Cascade)
+  group        Group?          @relation(fields: [groupId], references: [id])
+  homeTeam     TournamentTeam? @relation("HomeTeam", fields: [homeTeamId], references: [id])
+  awayTeam     TournamentTeam? @relation("AwayTeam", fields: [awayTeamId], references: [id])
+  winnerTeam   TournamentTeam? @relation("WinnerTeam", fields: [winnerTeamId], references: [id])
+  confirmedBy  User?           @relation(fields: [confirmedById], references: [id])
+  scores       MatchScore[]
+
+  @@map("bracket_matches")
+}
+
+model MatchScore {
+  id             String       @id @default(uuid())
+  bracketMatchId String       @map("bracket_match_id")
+  setNumber      Int          @map("set_number")
+  homeScore      Int          @default(0) @map("home_score")
+  awayScore      Int          @default(0) @map("away_score")
+  isCompleted    Boolean      @default(false) @map("is_completed")
+  createdAt      DateTime     @default(now()) @map("created_at")
+  updatedAt      DateTime     @updatedAt @map("updated_at")
+
+  // Relations
+  bracketMatch BracketMatch @relation(fields: [bracketMatchId], references: [id], onDelete: Cascade)
+
+  @@unique([bracketMatchId, setNumber])
+  @@map("match_scores")
+}
+
+model Group {
+  id            String   @id @default(uuid())
+  tournamentId  String   @map("tournament_id")
+  name          String
+  sortOrder     Int      @default(0) @map("sort_order")
+  teamsAdvancing Int     @default(2) @map("teams_advancing")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  tournament Tournament     @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  standings  GroupStanding[]
+  matches    BracketMatch[]
+
+  @@map("groups")
+}
+
+model GroupStanding {
+  id               String   @id @default(uuid())
+  groupId          String   @map("group_id")
+  tournamentTeamId String   @map("tournament_team_id")
+  position         Int      @default(0)
+  matchesPlayed    Int      @default(0) @map("matches_played")
+  wins             Int      @default(0)
+  losses           Int      @default(0)
+  points           Int      @default(0)
+  setsWon          Int      @default(0) @map("sets_won")
+  setsLost         Int      @default(0) @map("sets_lost")
+  setDifference    Int      @default(0) @map("set_difference")
+  pointsScored     Int      @default(0) @map("points_scored")
+  pointsConceded   Int      @default(0) @map("points_conceded")
+  pointDifference  Int      @default(0) @map("point_difference")
+  createdAt        DateTime @default(now()) @map("created_at")
+  updatedAt        DateTime @updatedAt @map("updated_at")
+
+  // Relations
+  group          Group          @relation(fields: [groupId], references: [id], onDelete: Cascade)
+  tournamentTeam TournamentTeam @relation(fields: [tournamentTeamId], references: [id], onDelete: Cascade)
+
+  @@unique([groupId, tournamentTeamId])
+  @@map("group_standings")
+}
+
+model AuditLog {
+  id         String      @id @default(uuid())
+  userId     String?     @map("user_id")
+  action     AuditAction
+  entityType String      @map("entity_type")
+  entityId   String      @map("entity_id")
+  oldValues  Json?       @map("old_values")
+  newValues  Json?       @map("new_values")
+  ipAddress  String?     @map("ip_address")
+  userAgent  String?     @map("user_agent")
+  notes      String?
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  // Relations
+  user User? @relation(fields: [userId], references: [id])
+
+  @@map("audit_logs")
+}
+
+model TournamentExpense {
+  id             String          @id @default(uuid())
+  tournamentId   String          @map("tournament_id")
+  title          String
+  category       ExpenseCategory @default(OTHER)
+  amount         Decimal         @db.Decimal(12, 2)
+  expenseDate    DateTime        @default(now()) @map("expense_date") @db.Date
+  paymentMethod  PaymentMethod   @default(CASH) @map("payment_method")
+  recipient      String?
+  receiptFileUrl String?         @map("receipt_file_url")
+  notes          String?
+  recordedById   String?         @map("recorded_by")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+  deletedAt      DateTime?       @map("deleted_at")
+
+  // Relations
+  tournament Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  recordedBy User?      @relation("ExpenseRecorder", fields: [recordedById], references: [id])
+
+  @@map("tournament_expenses")
+}
+
+model TournamentIncome {
+  id            String         @id @default(uuid())
+  tournamentId  String         @map("tournament_id")
+  title         String
+  category      IncomeCategory @default(OTHER)
+  amount        Decimal        @db.Decimal(12, 2)
+  incomeDate    DateTime       @default(now()) @map("income_date") @db.Date
+  paymentMethod PaymentMethod  @default(TRANSFER) @map("payment_method")
+  sourceName    String?        @map("source_name")
+  proofFileUrl  String?        @map("proof_file_url")
+  notes         String?
+  recordedById  String?        @map("recorded_by")
+  createdAt     DateTime       @default(now()) @map("created_at")
+  updatedAt     DateTime       @updatedAt @map("updated_at")
+  deletedAt     DateTime?      @map("deleted_at")
+
+  // Relations
+  tournament Tournament @relation(fields: [tournamentId], references: [id], onDelete: Cascade)
+  recordedBy User?      @relation("IncomeRecorder", fields: [recordedById], references: [id])
+
+  @@map("tournament_incomes")
+}
