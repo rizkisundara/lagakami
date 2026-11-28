@@ -61,6 +61,7 @@ export function LoginForm() {
         disabled={pending} error={errors.email?.message} {...register('email')} />
       <AuthField id="password" label="Kata sandi" type="password" autoComplete="current-password"
         placeholder="Masukkan kata sandi" disabled={pending} error={errors.password?.message} {...register('password')} />
+      <p className="lk-auth-alternate"><Link href="/lupa-kata-sandi">Lupa kata sandi?</Link></p>
       <AuthSubmit label="Masuk" pendingLabel="Sedang masuk…" pending={pending} />
       <p className="lk-auth-alternate">Belum punya akun? <Link href="/register">Buat akun</Link></p>
     </AuthForm>
