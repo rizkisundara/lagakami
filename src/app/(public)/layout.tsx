@@ -1,6 +1,12 @@
 // src/app/(public)/layout.tsx
 // Layout untuk halaman publik — tidak perlu login
 import { PublicNavbar } from '@/components/layout/PublicNavbar'
+import type { Metadata } from 'next'
+import './rally.css'
+
+export const metadata: Metadata = {
+  icons: { icon: '/lagakami/icons/favicon.svg' },
+}
 
 export default function PublicLayout({
   children,
@@ -8,12 +14,13 @@ export default function PublicLayout({
   children: React.ReactNode
 }) {
   return (
-    <div className="min-h-screen bg-[#FAFAFA] bg-grid-pattern flex flex-col justify-between">
+    <div className="rally min-h-screen flex flex-col justify-between">
+      <a className="rally-skip-link" href="#main-content">Lewati ke konten</a>
       <div>
         <PublicNavbar />
-        <main>{children}</main>
+        <main id="main-content" tabIndex={-1}>{children}</main>
       </div>
-      <footer className="mt-16 border-t-4 border-black bg-[#FEF08A] py-6 text-center shadow-[0_-4px_0px_0px_#000]">
+      <footer className="rally-footer">
         <div className="mx-auto max-w-4xl px-4 text-center">
           <p className="font-heading text-xs sm:text-sm font-black uppercase text-black tracking-tight">
             © 2026 LAGAKAMI • A Product By Rizki Sundara
