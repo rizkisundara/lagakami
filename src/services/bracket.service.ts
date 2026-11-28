@@ -9,6 +9,33 @@ import { CACHE_TAGS } from '@/constants/cache-tags'
 
 export type BracketWithDetails = NonNullable<Awaited<ReturnType<typeof getBracketByTournamentId>>>
 
+/** Public projection exposes only published match data and never includes draw operator records. */
+export async function getPublishedBracketByTournamentId(tournamentId: string) {
+  return unstable_cache(
+    async (tId: string) => prisma.bracket.findFirst({
+      where: { tournamentId: tId, status: 'PUBLISHED' },
+      select: {
+        id: true, status: true, updatedAt: true, totalTeams: true, totalByes: true,
+        matches: {
+          orderBy: [{ round: 'asc' }, { position: 'asc' }],
+          select: {
+              id: true, updatedAt: true, matchNumber: true, round: true, position: true, isBye: true,
+            isThirdPlaceMatch: true, homeTeamId: true, awayTeamId: true, winnerTeamId: true,
+            homeSetsWon: true, awaySetsWon: true, status: true, courtNumber: true,
+            scheduledDate: true, scheduledTime: true, nextMatchId: true, loserNextMatchId: true,
+            homeTeam: { select: { team: { select: { name: true, region: true } } } },
+            awayTeam: { select: { team: { select: { name: true, region: true } } } },
+            winnerTeam: { select: { team: { select: { name: true } } } },
+            scores: { orderBy: { setNumber: 'asc' }, select: { setNumber: true, homeScore: true, awayScore: true, isCompleted: true, updatedAt: true } },
+          },
+        },
+      },
+    }),
+    ['getPublishedBracketByTournamentId', tournamentId],
+    { tags: [CACHE_TAGS.BRACKET(tournamentId)], revalidate: 60 },
+  )(tournamentId)
+}
+
 /**
  * Mengambil data bagan turnamen lengkap beserta seluruh match, tim, dan skornya.
  */

@@ -25,6 +25,8 @@ export interface BracketMatchDisplay {
   courtNumber?: number | null
   scheduledDate?: Date | string | null
   scheduledTime?: string | null
+  nextMatchId?: string | null
+  loserNextMatchId?: string | null
 }
 
 export interface BracketRoundDisplay {
@@ -42,6 +44,8 @@ interface BracketViewProps {
   totalTeams?: number
   totalByes?: number
   isLocked?: boolean
+  tone?: 'rally'
+  selectedMatchId?: string | null
   interactive?: boolean
   onMatchClick?: (match: BracketMatchDisplay) => void
 }
@@ -55,6 +59,8 @@ interface ConnectorPathData {
     y: number
   }
   hasWinner: boolean
+  isSelected?: boolean
+  isThirdPlace?: boolean
 }
 
 export function BracketView({
@@ -67,8 +73,11 @@ export function BracketView({
   totalByes,
   isLocked = true,
   onMatchClick,
+  tone,
+  selectedMatchId,
 }: BracketViewProps) {
   const [activePool, setActivePool] = useState<'ALL' | 'POOL_A' | 'POOL_B'>('ALL')
+  const [zoom, setZoom] = useState(1)
   const [connectorLines, setConnectorLines] = useState<ConnectorPathData[]>([])
   const [canvasSize, setCanvasSize] = useState<{ width: number; height: number }>({
     width: 0,
@@ -82,9 +91,12 @@ export function BracketView({
   // Handler untuk mengunduh bagan sebagai file PDF
   const handleDownloadPdf = async () => {
     if (!containerRef.current || isExportingPdf) return
+    const canvas = containerRef.current
+    const originalZoom = canvas.style.zoom
     setIsExportingPdf(true)
     setPdfErrorMessage(null)
     try {
+      if (tone) canvas.style.zoom = '1'
       // Pastikan scroll container direset ke 0 dan jalur konektor disinkronkan sebelum capture
       const parentScrollEl = containerRef.current.parentElement
       if (parentScrollEl) {
@@ -110,6 +122,10 @@ export function BracketView({
         err instanceof Error ? err.message : 'Terjadi kesalahan saat memproses dokumen.'
       setPdfErrorMessage(message)
     } finally {
+      if (tone) {
+        canvas.style.zoom = originalZoom
+        updateConnectors()
+      }
       setIsExportingPdf(false)
     }
   }
@@ -124,6 +140,7 @@ export function BracketView({
 
     const container = containerRef.current
     const containerRect = container.getBoundingClientRect()
+    const scale = tone ? Number(getComputedStyle(container).zoom) || 1 : 1
 
     // 1. Hitung dimensi kanvas SVG yang sesungguhnya berdasarkan kolom in-flow
     // Tanpa selector :scope (aman di semua browser mobile / WebView)
@@ -134,8 +151,8 @@ export function BracketView({
     childNodes.forEach((child) => {
       if (child instanceof HTMLElement && child.tagName.toLowerCase() !== 'svg') {
         const r = child.getBoundingClientRect()
-        const right = Math.round(r.right - containerRect.left)
-        const bottom = Math.round(r.bottom - containerRect.top)
+        const right = Math.round((r.right - containerRect.left) / scale)
+        const bottom = Math.round((r.bottom - containerRect.top) / scale)
         if (right > maxRight) maxRight = right
         if (bottom > maxBottom) maxBottom = bottom
       }
@@ -167,6 +184,45 @@ export function BracketView({
     })
 
     const newConnectors: ConnectorPathData[] = []
+
+    if (tone === 'rally') {
+      const matches = rounds.flatMap(round => round.matches)
+      const byId = new Map(matches.map(match => [match.id, match]))
+      const selectedPath = new Set<string>()
+      let cursor = selectedMatchId
+      while (cursor && !selectedPath.has(cursor)) {
+        selectedPath.add(cursor)
+        cursor = byId.get(cursor)?.nextMatchId
+      }
+      for (const match of matches) {
+        const source = elementMap.get(match.matchNumber)
+        if (!source) continue
+        for (const [targetId, thirdPlace] of [[match.nextMatchId, false], [match.loserNextMatchId, true]] as const) {
+          const target = targetId ? byId.get(targetId) : undefined
+          const destination = target ? elementMap.get(target.matchNumber) : undefined
+          if (!destination || !targetId) continue
+          const from = source.getBoundingClientRect()
+          const to = destination.getBoundingClientRect()
+          const x1 = (from.right - containerRect.left) / scale
+          const y1 = (from.top + from.height / 2 - containerRect.top) / scale
+          const x2 = (to.left - containerRect.left) / scale
+          const y2 = (to.top + to.height / 2 - containerRect.top) / scale
+          const mid = (x1 + x2) / 2
+          const path = `M ${x1} ${y1} H ${mid} V ${y2} H ${x2}`
+          const won = !thirdPlace && Boolean(match.winnerName) && (match.status === 'COMPLETED' || match.isBye)
+          newConnectors.push({
+            id: match.matchNumber + '-' + targetId,
+            basePath: path,
+            winnerPath: won ? path : undefined,
+            hasWinner: won,
+            isThirdPlace: thirdPlace,
+            isSelected: targetId === selectedMatchId || Boolean(!thirdPlace && match.id && selectedPath.has(match.id)),
+          })
+        }
+      }
+      setConnectorLines(newConnectors)
+      return
+    }
 
     // Hubungkan setiap babak r dengan babak r + 1
     for (let r = 0; r < rounds.length - 1; r++) {
@@ -291,7 +347,7 @@ export function BracketView({
     }
 
     setConnectorLines(newConnectors)
-  }, [rounds, activePool])
+  }, [rounds, activePool, tone, selectedMatchId])
 
   // Sinkronisasi otomatis saat komponen render, resize window, perubahan font, rotasi layar hp, atau scroll
   useEffect(() => {
@@ -362,6 +418,13 @@ export function BracketView({
     }
   }, [updateConnectors])
 
+  useEffect(() => {
+    if (tone) {
+      const frame = requestAnimationFrame(updateConnectors)
+      return () => cancelAnimationFrame(frame)
+    }
+  }, [tone, zoom, updateConnectors])
+
   if (!rounds || rounds.length === 0) {
     return (
       <div className="rounded-base border-3 border-black bg-white p-8 text-center shadow-[4px_4px_0px_0px_#000]">
@@ -377,12 +440,14 @@ export function BracketView({
   }
 
   const finalRound = rounds[rounds.length - 1]
-  const finalMatch = finalRound?.matches[0]
+  const finalMatch = tone === 'rally'
+    ? rounds.flatMap(round => round.matches).find(match => match.roundName === 'Final' && !match.isBye)
+    : finalRound?.matches[0]
 
   return (
-    <div className="space-y-4">
+    <div className={tone === 'rally' ? 'space-y-4 mc-bracket' : 'space-y-4'}>
       {/* Header Info Bar */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 rounded-base border-2 border-black bg-white p-3 sm:p-3.5 shadow-[3px_3px_0px_0px_#000]">
+      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mc-bracket-toolbar rounded-base border-2 border-black bg-white p-3 sm:p-3.5 shadow-[3px_3px_0px_0px_#000]">
         <div className="flex items-center gap-2.5">
           <div className="size-8 rounded-base border-2 border-black bg-[#E8D5FF] flex items-center justify-center font-heading text-xs font-black shadow-[1px_1px_0px_0px_#000] shrink-0">
             🏐
@@ -397,7 +462,7 @@ export function BracketView({
                   isLocked ? 'bg-[#D4F5C4] text-black' : 'bg-[#FFF3B0] text-black'
                 }`}
               >
-                {isLocked ? 'Terkunci' : 'Pratinjau'}
+                {isLocked ? 'Terkunci' : tone ? 'Belum dikunci' : 'Pratinjau'}
               </span>
             </div>
             <div className="flex flex-wrap items-center gap-1.5 sm:gap-2 font-body text-[11px] text-gray-600 font-medium">
@@ -448,12 +513,20 @@ export function BracketView({
             </div>
           )}
 
+          {tone && <div className="mc-bracket-zoom" role="group" aria-label="Skala bagan">
+            <button type="button" aria-label="Perkecil bagan" disabled={zoom <= .6 || isExportingPdf}
+              onClick={() => setZoom(value => Math.max(.6, Math.round((value - .1) * 10) / 10))}>−</button>
+            <output>{Math.round(zoom * 100)}%</output>
+            <button type="button" aria-label="Perbesar bagan" disabled={zoom >= 1.4 || isExportingPdf}
+              onClick={() => setZoom(value => Math.min(1.4, Math.round((value + .1) * 10) / 10))}>+</button>
+            <button type="button" disabled={isExportingPdf} onClick={() => setZoom(1)}>Reset</button>
+          </div>}
           {/* Button Download Bagan PDF */}
           <button
             type="button"
             onClick={handleDownloadPdf}
             disabled={isExportingPdf}
-            className="w-full sm:w-auto justify-center inline-flex items-center gap-1.5 rounded-base border-2 border-black bg-[#FEF08A] px-3 py-1.5 font-heading text-[10px] sm:text-[11px] font-black uppercase text-black shadow-[2px_2px_0px_0px_#000] hover:bg-[#FDE047] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
+            className="mc-bracket-download w-full sm:w-auto justify-center inline-flex items-center gap-1.5 rounded-base border-2 border-black bg-[#FEF08A] px-3 py-1.5 font-heading text-[10px] sm:text-[11px] font-black uppercase text-black shadow-[2px_2px_0px_0px_#000] hover:bg-[#FDE047] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed shrink-0"
             title="Download bagan pertandingan resmi sebagai file PDF"
           >
             {isExportingPdf ? (
@@ -490,7 +563,7 @@ export function BracketView({
 
       {/* Champion Banner jika turnamen selesai dan ada juara */}
       {finalMatch && finalMatch.winnerName && (
-        <div className="flex items-center justify-between rounded-base border-3 border-black bg-[#D4F5C4] p-4 shadow-[4px_4px_0px_0px_#000]">
+        <div className="mc-bracket-winner flex items-center justify-between rounded-base border-3 border-black bg-[#D4F5C4] p-4 shadow-[4px_4px_0px_0px_#000]">
           <div className="flex items-center gap-3">
             <Trophy size={28} className="text-black shrink-0" />
             <div>
@@ -509,7 +582,7 @@ export function BracketView({
       )}
 
       {/* Petunjuk Geser Horizontal Khusus Mobile */}
-      <div className="sm:hidden flex items-center justify-between rounded-base border-2 border-black bg-[#FEF08A] px-3 py-1.5 shadow-[2px_2px_0px_0px_#000]">
+      <div className="mc-bracket-hint sm:hidden flex items-center justify-between rounded-base border-2 border-black bg-[#FEF08A] px-3 py-1.5 shadow-[2px_2px_0px_0px_#000]">
         <span className="font-heading text-[10px] font-black uppercase text-black flex items-center gap-1">
           <span>👉</span> Geser ke samping untuk melihat babak lain
         </span>
@@ -519,9 +592,10 @@ export function BracketView({
       </div>
 
       {/* Bracket Tree Canvas */}
-      <div className="rounded-base border-3 border-black bg-white p-3 sm:p-6 shadow-[4px_4px_0px_0px_#000] sm:shadow-[5px_5px_0px_0px_#000] overflow-x-auto bg-grid-pattern relative touch-pan-x overscroll-x-contain">
+      <div role={tone ? 'region' : undefined} aria-label={tone ? 'Bagan yang dapat digeser' : undefined} tabIndex={tone ? 0 : undefined} className="mc-bracket-scroll rounded-base border-3 border-black bg-white p-3 sm:p-6 shadow-[4px_4px_0px_0px_#000] sm:shadow-[5px_5px_0px_0px_#000] overflow-x-auto bg-grid-pattern relative touch-pan-x overscroll-x-contain">
         <div
           ref={containerRef}
+          style={tone ? { zoom } : undefined}
           className="relative flex items-stretch gap-12 w-max shrink-0 pb-4 pt-1"
         >
           {/* SVG Connector Layer (Garis Bagan Sistem Gugur) - Selalu Aktif */}
@@ -543,10 +617,10 @@ export function BracketView({
               }}
             >
               {connectorLines.map((line) => (
-                <g key={line.id}>
+                <g key={line.id} data-selected={line.isSelected} data-third-place={line.isThirdPlace}>
                   {/* Garis Dasar Hitam Cabang Bagan */}
                   <path
-                    d={line.basePath}
+                    d={line.basePath} className="mc-connector" pathLength={tone ? 1 : undefined}
                     fill="none"
                     stroke="#000000"
                     strokeWidth="2.5"
@@ -558,7 +632,7 @@ export function BracketView({
                   {/* Highlight Jalur Hijau untuk Pemenang yang Lolos */}
                   {line.winnerPath && (
                     <path
-                      d={line.winnerPath}
+                      d={line.winnerPath} className="mc-connector-winner" pathLength={tone ? 1 : undefined}
                       fill="none"
                       stroke="#16a34a"
                       strokeWidth="2.5"
@@ -588,7 +662,7 @@ export function BracketView({
           )}
 
           {/* Kolom Babak Pertandingan */}
-          {rounds.map((round, rIndex) => {
+          {rounds.map((round) => {
             // Filter pool jika user memilih Pool A atau Pool B di round 1 & 2
             let displayMatches = round.matches
             if (activePool === 'POOL_A' && round.matches.length >= 2) {
@@ -605,13 +679,15 @@ export function BracketView({
                 key={round.roundNumber}
                 className="w-[240px] min-w-[240px] max-w-[240px] shrink-0 flex flex-col relative z-10"
               >
-                {/* Matches Column */}
+                {tone && <p className="mc-bracket-round">{round.roundName}</p>}
                 <div className="flex-1 flex flex-col justify-around gap-6 py-2">
                   {displayMatches.map((match) => (
                     <MatchCard
                       key={match.matchNumber}
                       match={match}
                       onMatchClick={onMatchClick}
+                      tone={tone}
+                      selected={Boolean(selectedMatchId && match.id === selectedMatchId)}
                     />
                   ))}
                 </div>
@@ -630,7 +706,11 @@ export function BracketView({
 function MatchCard({
   match,
   onMatchClick,
+  tone,
+  selected,
 }: {
+  tone?: 'rally'
+  selected?: boolean
   match: BracketMatchDisplay
   onMatchClick?: (match: BracketMatchDisplay) => void
 }) {
@@ -666,22 +746,23 @@ function MatchCard({
   return (
     <div
       data-match-number={match.matchNumber}
+      data-selected={selected || undefined}
       data-round={match.round}
       data-position={match.position}
-      onClick={isClickable ? () => onMatchClick?.(match) : undefined}
-      title={isClickable ? `Klik untuk kelola jadwal / skor Match #${match.matchNumber}` : undefined}
+      onClick={isClickable && !tone ? () => onMatchClick?.(match) : undefined}
+      title={isClickable && !tone ? `Klik untuk kelola jadwal / skor Match #${match.matchNumber}` : undefined}
       className={`relative w-full rounded-base border-2 border-black bg-white transition-all shadow-[3px_3px_0px_0px_#000] hover:shadow-[4px_4px_0px_0px_#000] ${
         isFinal ? 'ring-2 ring-black' : ''
       } ${
         isClickable
-          ? 'cursor-pointer hover:border-black hover:ring-2 hover:ring-black hover:scale-[1.01]'
+          ? tone ? 'cursor-pointer' : 'cursor-pointer hover:border-black hover:ring-2 hover:ring-black hover:scale-[1.01]'
           : ''
       }`}
     >
       {/* Match Header Tag */}
-      <div className="flex h-[26px] items-center justify-between border-b-2 border-black bg-[#E8D5FF]/60 px-2.5">
+      <div className="mc-bracket-match-head flex h-[26px] items-center justify-between border-b-2 border-black bg-[#E8D5FF]/60 px-2.5">
         <span className="font-heading text-[10px] font-black uppercase text-black">
-          Match #{match.matchNumber}
+          {tone ? 'Laga #' : 'Match #'}{match.matchNumber}
         </span>
         {isByeMatch ? (
           <span className="rounded-sm border border-black bg-[#FFF3B0] px-1.5 py-0.2 font-heading text-[9px] font-black uppercase text-black">
@@ -702,6 +783,10 @@ function MatchCard({
         ) : null}
       </div>
 
+      {tone && isClickable && <button type="button" className="mc-bracket-match-button"
+        aria-label={'Detail laga ' + match.matchNumber + ': ' + (match.homeTeamName ?? 'Tim belum ditentukan') + ' vs ' + (match.awayTeamName ?? 'Tim belum ditentukan')}
+        aria-pressed={selected}
+        onClick={() => onMatchClick?.(match)} />}
       {/* Home Team Row */}
       <TeamSlotRow
         teamName={match.homeTeamName}
@@ -709,7 +794,6 @@ function MatchCard({
         setsWon={match.homeSetsWon}
         showScore={hasScoresRecorded}
         isBye={match.isBye && !match.homeTeamName}
-        isRound1={match.round === 1}
       />
 
       <div className="border-t border-black/20" />
@@ -721,7 +805,6 @@ function MatchCard({
         setsWon={match.awaySetsWon}
         showScore={hasScoresRecorded}
         isBye={match.isBye && !match.awayTeamName}
-        isRound1={match.round === 1}
       />
     </div>
   )
@@ -736,7 +819,6 @@ function TeamSlotRow({
   setsWon,
   showScore,
   isBye,
-  isRound1,
 }: {
   teamName: string | null
   region?: string | null
@@ -744,11 +826,10 @@ function TeamSlotRow({
   setsWon?: number
   showScore?: boolean
   isBye?: boolean
-  isRound1?: boolean
 }) {
   if (isBye) {
     return (
-      <div className="flex h-8 items-center justify-between px-2.5 bg-gray-50/70 text-gray-400">
+      <div className="mc-bracket-team-row flex h-8 items-center justify-between px-2.5 bg-gray-50/70 text-gray-400">
         <span className="font-heading text-xs font-bold italic tracking-wide">
           — BYE (Lolos Langsung) —
         </span>
@@ -764,14 +845,14 @@ function TeamSlotRow({
 
   return (
     <div
-      className={`flex h-8 items-center justify-between px-2.5 transition-colors ${
+      className={`mc-bracket-team-row flex h-8 items-center justify-between px-2.5 transition-colors ${
         isWinner
           ? 'bg-[#D4F5C4]/60 font-black text-black'
           : 'bg-white text-black font-semibold'
       }`}
     >
       <div className="min-w-0 pr-2">
-        <p className="font-heading text-xs font-black truncate leading-tight">
+        <p className="mc-bracket-team-name font-heading text-xs font-black truncate leading-tight">
           {teamName}
         </p>
       </div>
