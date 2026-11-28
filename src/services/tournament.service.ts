@@ -4,6 +4,7 @@ import { Prisma } from '@prisma/client'
 import { generateSlug } from '@/lib/utils'
 import type { TournamentStatus, SportType } from '@/types/tournament'
 import type { TournamentFormValues } from '@/validators/tournament.schema'
+import { calendarDateToUtc } from '@/lib/calendar-date'
 
 export async function getTournaments(filter?: {
   status?: TournamentStatus
@@ -92,7 +93,7 @@ export const getTournamentBySlug = cache(async (slug: string) => {
   return unstable_cache(
     async (s: string) => {
       return prisma.tournament.findFirst({
-        where: { slug: s, deletedAt: null },
+        where: { slug: s, deletedAt: null, isPublished: true },
         include: {
           tournamentTeams: {
             include: {
@@ -155,8 +156,8 @@ export async function createTournament(data: TournamentFormValues, userId?: stri
       sportType: data.sportType,
       location: data.location || null,
       venueName: data.venueName || null,
-      startDate: data.startDate ? new Date(data.startDate) : null,
-      endDate: data.endDate ? new Date(data.endDate) : null,
+      startDate: calendarDateToUtc(data.startDate ?? ''),
+      endDate: calendarDateToUtc(data.endDate ?? ''),
       organizerName: data.organizerName || null,
       organizerContact: data.organizerContact || null,
       courtCount: data.courtCount,
@@ -214,8 +215,8 @@ export async function updateTournament(
     logoUrl: data.logoUrl !== undefined ? (data.logoUrl || null) : undefined,
     organizerName: data.organizerName !== undefined ? (data.organizerName || null) : undefined,
     organizerContact: data.organizerContact !== undefined ? (data.organizerContact || null) : undefined,
-    startDate: data.startDate ? new Date(data.startDate) : undefined,
-    endDate: data.endDate ? new Date(data.endDate) : undefined,
+    startDate: data.startDate !== undefined ? calendarDateToUtc(data.startDate ?? '') : undefined,
+    endDate: data.endDate !== undefined ? calendarDateToUtc(data.endDate ?? '') : undefined,
   }
 
   const updated = await prisma.tournament.update({

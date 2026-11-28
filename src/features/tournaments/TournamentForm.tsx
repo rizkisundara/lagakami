@@ -7,6 +7,7 @@ import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 
 import { generateSlug } from '@/lib/utils'
+import { toCalendarDate } from '@/lib/calendar-date'
 import { tournamentSchema, type TournamentFormValues } from '@/validators/tournament.schema'
 import { ImageUpload } from '@/components/ui/ImageUpload'
 import { createTournamentAction, updateTournamentAction, deleteTournamentLogoAction } from './actions'
@@ -38,8 +39,8 @@ export function TournamentForm({ initialData, isEditing = false }: TournamentFor
       sportType: initialData?.sportType ?? 'VOLLEYBALL',
       location: initialData?.location ?? '',
       venueName: initialData?.venueName ?? '',
-      startDate: initialData?.startDate ? new Date(initialData.startDate).toISOString().split('T')[0] : '',
-      endDate: initialData?.endDate ? new Date(initialData.endDate).toISOString().split('T')[0] : '',
+      startDate: toCalendarDate(initialData?.startDate),
+      endDate: toCalendarDate(initialData?.endDate),
       organizerName: initialData?.organizerName ?? '',
       organizerContact: initialData?.organizerContact ?? '',
       courtCount: initialData?.courtCount ?? 1,

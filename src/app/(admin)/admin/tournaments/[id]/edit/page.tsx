@@ -5,6 +5,7 @@ import { ArrowLeft } from 'lucide-react'
 
 import { getTournamentById } from '@/services/tournament.service'
 import { TournamentForm } from '@/features/tournaments/TournamentForm'
+import { toCalendarDate } from '@/lib/calendar-date'
 
 interface PageProps {
   params: Promise<{ id: string }>
@@ -52,8 +53,8 @@ export default async function EditTournamentPage({ params }: PageProps) {
           sportType: tournament.sportType,
           location: tournament.location,
           venueName: tournament.venueName,
-          startDate: tournament.startDate ? tournament.startDate.toISOString() : null,
-          endDate: tournament.endDate ? tournament.endDate.toISOString() : null,
+          startDate: toCalendarDate(tournament.startDate),
+          endDate: toCalendarDate(tournament.endDate),
           organizerName: tournament.organizerName,
           organizerContact: tournament.organizerContact,
           courtCount: tournament.courtCount,
