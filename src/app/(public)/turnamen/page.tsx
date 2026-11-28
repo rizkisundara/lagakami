@@ -1,138 +1,205 @@
-// src/app/(public)/turnamen/page.tsx
 import type { Metadata } from 'next'
+import type { Prisma } from '@prisma/client'
 import Link from 'next/link'
-import { Trophy, Calendar, MapPin, ArrowRight } from 'lucide-react'
+import { ArrowUpRight, CalendarDays, MapPin, Search, Trophy, Users, Volleyball } from 'lucide-react'
 
 import { prisma } from '@/lib/prisma'
-import { formatDate } from '@/lib/utils'
+import { formatDate, formatRupiah } from '@/lib/utils'
+import { DirectoryHeader } from './directory-header'
+import { getPublicSiteUrl } from '@/lib/public-site-url'
 
 export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
-  title: 'Daftar Turnamen Olahraga',
-  description: 'Jelajahi dan daftarkan tim Anda ke turnamen olahraga yang sedang berlangsung.',
+  title: 'Turnamen Bola Voli',
+  description: 'Temukan turnamen bola voli, cek jadwal dan biaya, lalu daftarkan timmu.',
+  alternates: getPublicSiteUrl() ? { canonical: new URL('/turnamen', getPublicSiteUrl()!) } : undefined,
 }
 
-export default async function TournamentListPage() {
-  const tournaments = await prisma.tournament.findMany({
-    where: { deletedAt: null },
-    orderBy: { createdAt: 'desc' },
-    include: {
-      _count: {
-        select: { tournamentTeams: true },
-      },
-    },
-  })
+const categories = { PUTRA: 'Putra', PUTRI: 'Putri', CAMPURAN: 'Campuran' }
+const sports = {
+  VOLLEYBALL: 'Voli',
+  BADMINTON: 'Bulu tangkis',
+  FUTSAL: 'Futsal',
+  BASKETBALL: 'Bola basket',
+  TABLE_TENNIS: 'Tenis meja',
+  CUSTOM: 'Olahraga',
+}
+
+const statusFilters = [
+  { value: '', label: 'Semua' },
+  { value: 'buka', label: 'Pendaftaran dibuka' },
+  { value: 'berlangsung', label: 'Berlangsung' },
+  { value: 'selesai', label: 'Selesai' },
+]
+
+const statusLabels = {
+  buka: 'Pendaftaran dibuka',
+  berlangsung: 'Berlangsung',
+  selesai: 'Selesai',
+  tutup: 'Pendaftaran ditutup',
+}
+
+type DirectoryTournament = Prisma.TournamentGetPayload<{
+  include: { _count: { select: { tournamentTeams: true } } }
+}>
+
+function getStatus(tournament: DirectoryTournament) {
+  if (tournament.status === 'COMPLETED' || tournament.status === 'ARCHIVED') return 'selesai'
+  if (tournament.isRegistrationOpen) return 'buka'
+  return tournament.status === 'ACTIVE' ? 'berlangsung' : 'tutup'
+}
+
+function TournamentCard({ tournament }: { tournament: DirectoryTournament }) {
+  const { category, description, endDate, location, logoUrl, name, slug, sportType, startDate, venueName } = tournament
+  const status = getStatus(tournament)
+  const SportIcon = sportType === 'VOLLEYBALL' ? Volleyball : Trophy
+  const venue = venueName || location
+  const fee = Number(tournament.registrationFee)
+  const start = startDate && formatDate(startDate)
+  const end = endDate && formatDate(endDate)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 sm:px-6 py-10 sm:py-14 space-y-8">
-      {/* Header */}
-      <div className="rounded-base border-3 border-black bg-white p-6 sm:p-8 shadow-[4px_4px_0px_0px_#000] space-y-2">
-        <span className="inline-block rounded-base border-2 border-black bg-[#E8D5FF] px-2.5 py-0.5 font-heading text-[11px] font-black uppercase text-black shadow-[1px_1px_0px_0px_#000]">
-          Eksplorasi Turnamen
-        </span>
-        <h1 className="font-heading text-3xl sm:text-5xl font-black uppercase text-black tracking-tight">
-          TURNAMEN OLAHRAGA
-        </h1>
-        <p className="font-body text-xs sm:text-sm text-gray-700 max-w-2xl font-medium">
-          Temukan turnamen aktif, pantau bagan pertandingan, dan daftarkan tim Anda secara online.
-        </p>
+    <article className="rally-card rally-directory-card">
+      <div className="rally-directory-poster" data-category={category} aria-hidden="true">
+        <span><SportIcon size={15} />{sports[sportType]} / {categories[category]}</span>
+        <SportIcon className="rally-directory-art" strokeWidth={0.35} />
+        {logoUrl && (
+          // Tournament logos may use arbitrary organizer-provided URLs.
+          // eslint-disable-next-line @next/next/no-img-element
+          <img src={logoUrl} alt="" width={50} height={50} loading="lazy" />
+        )}
+        <strong>{name}</strong>
       </div>
+      <div className="rally-directory-card-body">
+        <div className="rally-directory-meta">
+          <span className="rally-directory-status" data-status={status}>{statusLabels[status]}</span>
+          <span>{categories[category]}</span>
+        </div>
+        <h2>{name}</h2>
+        {description && <p className="rally-directory-description">{description}</p>}
+        <ul className="rally-directory-details">
+          {start && <li><CalendarDays size={16} aria-hidden="true" />{start}{end && start !== end ? ' – ' + end : ''}</li>}
+          {venue && <li><MapPin size={16} aria-hidden="true" />{venue}</li>}
+          <li><Users size={16} aria-hidden="true" />{tournament._count.tournamentTeams} tim terdaftar</li>
+        </ul>
+      </div>
+      <div className="rally-directory-card-footer">
+        <span>{fee > 0 ? formatRupiah(fee) + ' / tim' : 'Gratis'}</span>
+        <Link href={'/turnamen/' + slug} aria-label={'Lihat turnamen ' + name}>
+          {status === 'buka' ? 'Lihat & daftar' : 'Lihat turnamen'} <ArrowUpRight size={16} aria-hidden="true" />
+        </Link>
+      </div>
+    </article>
+  )
+}
 
-      {tournaments.length === 0 ? (
-        <div className="rounded-base border-3 border-dashed border-black bg-white p-12 text-center space-y-3 shadow-[4px_4px_0px_0px_#000]">
-          <div className="mx-auto flex size-14 items-center justify-center rounded-base border-2 border-black bg-[#FEF08A] shadow-[2px_2px_0px_0px_#000]">
-            <Trophy size={28} className="text-black" />
+export default async function TournamentListPage({ searchParams }: PageProps<'/turnamen'>) {
+  const params = await searchParams
+  const query = typeof params.q === 'string' ? params.q.trim() : ''
+  const category = typeof params.kategori === 'string' && Object.hasOwn(categories, params.kategori) ? params.kategori : ''
+  const status = statusFilters.find(filter => filter.value === params.status)?.value ?? ''
+  const hasFilters = Boolean(query || category || status)
+  const sort = params.urutkan === 'nama' || params.urutkan === 'tanggal' ? params.urutkan : 'terbaru'
+  const requestedPage = Number(params.halaman)
+  const page = Number.isSafeInteger(requestedPage) && requestedPage > 0 ? requestedPage : 1
+  const pageSize = 12
+  const where: Prisma.TournamentWhereInput = { deletedAt: null, isPublished: true }
+  if (category) where.category = category as keyof typeof categories
+  if (status === 'selesai') where.status = { in: ['COMPLETED', 'ARCHIVED'] }
+  if (status === 'berlangsung') { where.status = 'ACTIVE'; where.isRegistrationOpen = false }
+  if (status === 'buka') { where.status = { notIn: ['COMPLETED', 'ARCHIVED'] }; where.isRegistrationOpen = true }
+  if (query) {
+    const needle = query.toLocaleLowerCase('id-ID')
+    const searchConditions: Prisma.TournamentWhereInput[] = [
+      { name: { contains: query, mode: 'insensitive' } },
+      { location: { contains: query, mode: 'insensitive' } },
+      { venueName: { contains: query, mode: 'insensitive' } },
+    ]
+    const matchingCategories = Object.entries(categories).filter(([, label]) => label.toLocaleLowerCase('id-ID').includes(needle)).map(([value]) => value)
+    const matchingSports = Object.entries(sports).filter(([, label]) => label.toLocaleLowerCase('id-ID').includes(needle)).map(([value]) => value)
+    if (matchingCategories.length) searchConditions.push({ category: { in: matchingCategories as Array<keyof typeof categories> } })
+    if (matchingSports.length) searchConditions.push({ sportType: { in: matchingSports as Array<keyof typeof sports> } })
+    where.OR = searchConditions
+  }
+  const orderBy: Prisma.TournamentOrderByWithRelationInput[] = sort === 'nama'
+    ? [{ name: 'asc' }, { id: 'asc' }]
+    : sort === 'tanggal'
+      ? [{ startDate: { sort: 'asc', nulls: 'last' } }, { createdAt: 'desc' }, { id: 'asc' }]
+      : [{ createdAt: 'desc' }, { id: 'desc' }]
+  const total = await prisma.tournament.count({ where })
+  const pageCount = Math.max(1, Math.ceil(total / pageSize))
+  const currentPage = Math.min(page, pageCount)
+  const tournaments = await prisma.tournament.findMany({
+    where, orderBy, skip: (currentPage - 1) * pageSize, take: pageSize,
+    include: { _count: { select: { tournamentTeams: true } } },
+  })
+  const pageHref = (nextPage: number) => {
+    const next = new URLSearchParams()
+    if (query) next.set('q', query)
+    if (category) next.set('kategori', category)
+    if (status) next.set('status', status)
+    if (sort !== 'terbaru') next.set('urutkan', sort)
+    if (nextPage > 1) next.set('halaman', String(nextPage))
+    return '/turnamen' + (next.size ? '?' + next.toString() : '')
+  }
+
+  return (
+    <div className="rally-directory">
+      <DirectoryHeader />
+      <div className="rally-wrap rally-directory-content">
+        <form className="rally-directory-search" action="/turnamen">
+          {status && <input type="hidden" name="status" value={status} />}
+          <label>
+            <Search size={18} aria-hidden="true" />
+            <span className="sr-only">Cari turnamen</span>
+            <input key={query} name="q" type="search" placeholder="Cari nama, kota, atau kategori" defaultValue={query} />
+          </label>
+          <select key={category} name="kategori" aria-label="Kategori turnamen" defaultValue={category}>
+            <option value="">Semua kategori</option>
+            {Object.entries(categories).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+          </select>
+          <select name="urutkan" aria-label="Urutkan turnamen" defaultValue={sort}>
+            <option value="terbaru">Terbaru</option>
+            <option value="tanggal">Tanggal terdekat</option>
+            <option value="nama">Nama A–Z</option>
+          </select>
+          <button className="rally-button rally-primary" type="submit">Cari</button>
+        </form>
+        <div className="rally-directory-controls">
+          <nav aria-label="Status turnamen">
+            {statusFilters.map(filter => {
+              const next = new URLSearchParams()
+              if (query) next.set('q', query)
+              if (category) next.set('kategori', category)
+              if (filter.value) next.set('status', filter.value)
+              if (sort !== 'terbaru') next.set('urutkan', sort)
+              return (
+                <Link key={filter.value} href={next.size ? '/turnamen?' + next : '/turnamen'} aria-current={status === filter.value ? 'true' : undefined}>
+                  {filter.label}
+                </Link>
+              )
+            })}
+          </nav>
+          <p>{total ? `Menampilkan ${(currentPage - 1) * pageSize + 1}–${Math.min(currentPage * pageSize, total)} dari ${total} turnamen` : '0 turnamen'}</p>
+        </div>
+        {tournaments.length > 0 ? (
+          <div className="rally-directory-grid">
+            {tournaments.map(tournament => <TournamentCard key={tournament.id} tournament={tournament} />)}
           </div>
-          <h3 className="font-heading text-lg font-black uppercase text-black">
-            Belum Ada Turnamen Aktif
-          </h3>
-          <p className="font-body text-xs text-gray-600 max-w-md mx-auto font-medium">
-            Penyelenggara belum mempublikasikan turnamen baru. Silakan periksa kembali beberapa saat lagi.
-          </p>
-        </div>
-      ) : (
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {tournaments.map((t) => {
-            const isClosed = t.status === 'COMPLETED' || t.status === 'ARCHIVED'
-
-            return (
-              <div
-                key={t.id}
-                className="rounded-base border-3 border-black bg-white p-6 shadow-[4px_4px_0px_0px_#000] flex flex-col justify-between transition-all hover:translate-x-[2px] hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_#000]"
-              >
-                <div className="space-y-3">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="rounded-base border-2 border-black bg-[#E8D5FF] px-2 py-0.5 font-heading text-[10px] font-black uppercase text-black shadow-[1px_1px_0px_0px_#000]">
-                      {t.sportType} • {t.category}
-                    </span>
-                    {!isClosed ? (
-                      <span className="rounded-base border-2 border-black bg-[#D4F5C4] px-2 py-0.5 font-heading text-[10px] font-black uppercase text-black shadow-[1px_1px_0px_0px_#000]">
-                        Buka Pendaftaran
-                      </span>
-                    ) : (
-                      <span className="rounded-base border-2 border-black bg-gray-100 px-2 py-0.5 font-heading text-[10px] font-black uppercase text-gray-600">
-                        Selesai
-                      </span>
-                    )}
-                  </div>
-
-                  <div className="flex items-start gap-3">
-                    {t.logoUrl && (
-                      <div className="relative h-12 w-12 shrink-0 rounded-base border-2 border-black bg-white overflow-hidden shadow-[2px_2px_0px_0px_#000]">
-                        <img
-                          src={t.logoUrl}
-                          alt={t.name}
-                          className="h-full w-full object-contain p-0.5"
-                        />
-                      </div>
-                    )}
-                    <div className="flex-1 min-w-0">
-                      <h3 className="font-heading text-xl font-black text-black leading-snug">
-                        {t.name}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {t.description && (
-                    <p className="font-body text-xs text-gray-700 line-clamp-2 leading-relaxed font-medium">
-                      {t.description}
-                    </p>
-                  )}
-
-                  <div className="pt-2 space-y-1.5 font-body text-xs text-gray-700 border-t-2 border-black/10">
-                    {t.venueName && (
-                      <p className="flex items-center gap-1.5 truncate font-medium">
-                        <MapPin size={14} className="shrink-0 text-black" />
-                        <span className="truncate">{t.venueName}</span>
-                      </p>
-                    )}
-                    {t.startDate && (
-                      <p className="flex items-center gap-1.5 font-medium">
-                        <Calendar size={14} className="shrink-0 text-black" />
-                        <span>{formatDate(t.startDate)}</span>
-                      </p>
-                    )}
-                  </div>
-                </div>
-
-                <div className="mt-6 flex items-center justify-between border-t-2 border-black pt-4">
-                  <span className="font-body text-xs font-bold text-black">
-                    👥 {t._count.tournamentTeams} Tim Terdaftar
-                  </span>
-
-                  <Link
-                    href={`/turnamen/${t.slug}`}
-                    className="inline-flex items-center gap-1.5 rounded-base border-2 border-black bg-[#FEF08A] hover:bg-[#FDE047] px-3.5 py-1.5 font-heading text-xs font-black uppercase text-black shadow-[2px_2px_0px_0px_#000] active:translate-x-[1px] active:translate-y-[1px] active:shadow-none transition-all"
-                  >
-                    Buka Turnamen <ArrowRight size={13} />
-                  </Link>
-                </div>
-              </div>
-            )
-          })}
-        </div>
-      )}
+        ) : (
+          <div className="rally-card rally-directory-empty">
+            <Trophy size={26} aria-hidden="true" />
+            <h2>{total ? 'Tidak ada turnamen pada halaman ini' : hasFilters ? 'Tidak ada turnamen yang cocok' : 'Belum ada turnamen publik'}</h2>
+            {total === 0 && hasFilters && <Link href="/turnamen">Lihat semua turnamen <ArrowUpRight size={15} aria-hidden="true" /></Link>}
+          </div>
+        )}
+        {pageCount > 1 && <nav className="rally-directory-pagination" aria-label="Halaman daftar turnamen">
+          {currentPage > 1 ? <Link rel="prev" href={pageHref(currentPage - 1)}>Sebelumnya</Link> : <span aria-disabled="true">Sebelumnya</span>}
+          <span aria-current="page">Halaman {currentPage} dari {pageCount}</span>
+          {currentPage < pageCount ? <Link rel="next" href={pageHref(currentPage + 1)}>Berikutnya</Link> : <span aria-disabled="true">Berikutnya</span>}
+        </nav>}
+      </div>
     </div>
   )
 }
