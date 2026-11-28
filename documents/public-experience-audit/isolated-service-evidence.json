@@ -1,0 +1,17 @@
+{
+  "free": "PAID",
+  "paid": "UNPAID",
+  "closedWrites": [],
+  "unpublishedWrites": [],
+  "duplicate": {
+    "rejected": true,
+    "writes": [
+      "team.update"
+    ],
+    "contactChanged": true
+  },
+  "validation": {
+    "blankFormattedPhoneAccepted": true,
+    "whitespaceTeamAccepted": true
+  }
+}

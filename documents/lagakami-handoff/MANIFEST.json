@@ -1,0 +1,471 @@
+{
+  "edition": "Ivory Rally / Volleyball / Motion",
+  "approved_prototype_sha256": "f99206a64556410e87744d2f9bdf1a40d70d9c1f67288d362f17ef57e907c327",
+  "hero_sha256": "93ad57ab4cbaf3010cb43ed2f823366329207f8e207435fe983a2fcdd5b426bb",
+  "hero_size_px": [
+    1672,
+    941
+  ],
+  "files": [
+    {
+      "path": "DESIGN_SPEC.md",
+      "bytes": 10462,
+      "sha256": "43f9ed29b3a3e4f8edef664c8b45f93a4d4f40b388ecbc1af4b12ec12a77701d"
+    },
+    {
+      "path": "IMPLEMENTATION_PROMPT.md",
+      "bytes": 6959,
+      "sha256": "d3494053624c4bcde10fde6d06eb312050b6314cb8201607d5f91333e206ad89"
+    },
+    {
+      "path": "QA_CHECKLIST.md",
+      "bytes": 3800,
+      "sha256": "79f58cf12aaa32a7674877c038b324a6ee02f6160ee6c864af7acafa2bbc5fe8"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 2601,
+      "sha256": "5e47f4f54c6963062f59dc2b1e0128585ba925e8c44edc9fbe5d07f9a18ae619"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/court-grid.svg",
+      "bytes": 409,
+      "sha256": "034277a1b128e6dca71bbaa19670cf5b3897ecef4154117ac94c740dbc3c6e95"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/module-pattern.svg",
+      "bytes": 708,
+      "sha256": "e05fce679c182a8a83f7d3c130e4901c7024611f24d5ac5a2b8ec541c5558998"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/motion-accent.svg",
+      "bytes": 228,
+      "sha256": "f5d01469e2be8308569e0621551856c78a5d63ca2d8e7d3a6d0ddabd8ba96e61"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/supergraphic-outline.svg",
+      "bytes": 554,
+      "sha256": "338a7148d03e2b8c8fbc9207e50b78231f793107f13e2395aed20b374aef26a0"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/supergraphic.svg",
+      "bytes": 538,
+      "sha256": "2d770d53b87cd80ec8019e857e73746bda9b29f580d3bbfed83fad869665f60a"
+    },
+    {
+      "path": "assets/public/lagakami/icons/app-icon-dark-192.png",
+      "bytes": 5502,
+      "sha256": "8e8f7b2cd92bdd92877621450ac3dc7cbabfe17154e6a9642f89a4de5c653077"
+    },
+    {
+      "path": "assets/public/lagakami/icons/app-icon-dark-512.png",
+      "bytes": 16500,
+      "sha256": "e42d2215dcb4a1b1041cac9540c9d5a3a892489f900e400dd900fa337ad1d469"
+    },
+    {
+      "path": "assets/public/lagakami/icons/app-icon-dark.svg",
+      "bytes": 563,
+      "sha256": "bbfb9f23e303a376c80b0b10a0b8e11ab540d1c8fd17fb42db987d083c9ef3b2"
+    },
+    {
+      "path": "assets/public/lagakami/icons/app-icon-light-192.png",
+      "bytes": 5467,
+      "sha256": "2283d68baeb6b5a10f6185f4e692035a14a51bd78d93d53e4cf202d57e06f7b8"
+    },
+    {
+      "path": "assets/public/lagakami/icons/app-icon-light-512.png",
+      "bytes": 16334,
+      "sha256": "c83073ac5f12c1b7c352ef8de2c83c5ea0285c4dce2ef8c624f9b64c3cf155e3"
+    },
+    {
+      "path": "assets/public/lagakami/icons/app-icon-light.svg",
+      "bytes": 563,
+      "sha256": "e10e81ca8973fee269311c101d20da5f6cd9c67daf4ef484d9cc2da27bbb95d9"
+    },
+    {
+      "path": "assets/public/lagakami/icons/app-icon-lime-192.png",
+      "bytes": 4976,
+      "sha256": "290ec21c1752cbad18cf5eacedc45923ba619357c4a9eeabb75836509d3c5710"
+    },
+    {
+      "path": "assets/public/lagakami/icons/app-icon-lime-512.png",
+      "bytes": 14990,
+      "sha256": "8b1b1067bd28ea182f5f6333f526e8f9dc3c8b158eb81fe8269649f732c72560"
+    },
+    {
+      "path": "assets/public/lagakami/icons/app-icon-lime.svg",
+      "bytes": 563,
+      "sha256": "2839dc7c148747715cbb6d6e4dcafd44c0d8453e0829ae1d65d092b0c72b6ca1"
+    },
+    {
+      "path": "assets/public/lagakami/icons/favicon-16.png",
+      "bytes": 681,
+      "sha256": "2eacb615cf3524efd638271dd5479823e3587ef01b752f95e4406cacc69b81b4"
+    },
+    {
+      "path": "assets/public/lagakami/icons/favicon-256.png",
+      "bytes": 7619,
+      "sha256": "4b706acb8897170665e3b9a0cf20df8db4eec68c97d31ba07e32d2ecec8f14f4"
+    },
+    {
+      "path": "assets/public/lagakami/icons/favicon-32.png",
+      "bytes": 1395,
+      "sha256": "e8c980e1b0e7d6d67b89c6d53280c653139a2aa25808ed1f9dc3f2d342972eee"
+    },
+    {
+      "path": "assets/public/lagakami/icons/favicon-48.png",
+      "bytes": 2113,
+      "sha256": "3c0509fed978f73f7fd01164c6cf4694145da28bad6a54cadc7da33425c172bd"
+    },
+    {
+      "path": "assets/public/lagakami/icons/favicon.ico",
+      "bytes": 20630,
+      "sha256": "0fc9a6646987219adfb6f57d01f5fbcd96c1577750de7f1218e79df2150086ab"
+    },
+    {
+      "path": "assets/public/lagakami/icons/favicon.svg",
+      "bytes": 563,
+      "sha256": "bbfb9f23e303a376c80b0b10a0b8e11ab540d1c8fd17fb42db987d083c9ef3b2"
+    },
+    {
+      "path": "assets/public/lagakami/ivory-rally-hero.webp",
+      "bytes": 114660,
+      "sha256": "93ad57ab4cbaf3010cb43ed2f823366329207f8e207435fe983a2fcdd5b426bb"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-dark.png",
+      "bytes": 57591,
+      "sha256": "a7d7a88c6795ccdc930b2bb2004b3195cea7c040e2ac2180e86016775bf7ca37"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-dark.svg",
+      "bytes": 1317,
+      "sha256": "1254c59dd4d319147c83561481cb392b449b16b6fa9975c982e908d379526482"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-light.png",
+      "bytes": 58059,
+      "sha256": "5efb947a1751e6c9b8ea40e9b7c232c0ce1cde1cc59b17ef00fb4e31c674721a"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-light.svg",
+      "bytes": 1317,
+      "sha256": "7d4a66a2687f9be9c74ba71d443c66807cc45b9799e8b80ec83b4f964b945435"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-mono-black.png",
+      "bytes": 58410,
+      "sha256": "8cd0f2d5c1d80d583dbd1a38ecace30324db32627e2f86987c44c36136b25ad2"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-mono-black.svg",
+      "bytes": 1317,
+      "sha256": "7ebd357f0fbbd4b26880913eca6b3cf0af0a15f023d6b659608f787772f5ab05"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-mono-white.png",
+      "bytes": 57859,
+      "sha256": "ee52aadd470f80631a5f9b42ce37e17f2b52786f991fce055e7ba3bce11a90e2"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-mono-white.svg",
+      "bytes": 1317,
+      "sha256": "6d2e26c89fa12c1333e4a5c322730b2635d3c1113d4cbe1aa09ad4309a00b92b"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-monochrome-black.png",
+      "bytes": 80752,
+      "sha256": "f9edc609b0e1608ca6abab942a8c64981ba503fbd091ddaf56ead1f0edbaeed5"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-monochrome-black.svg",
+      "bytes": 14091,
+      "sha256": "847b49a97458f626d1bc0ae24e3b9160bf57f1eca586ea6110d298c2ea47c5c9"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-monochrome-white.png",
+      "bytes": 80065,
+      "sha256": "83b006771de5db242af7f9f9d2f704eab0958f6751780e61674c150468c61c69"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-monochrome-white.svg",
+      "bytes": 14091,
+      "sha256": "2997b7d1903e2c8f2dabc3cf3f8387e252a7bc4f0adda2dc7ed953bd8872e279"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-primary-dark.png",
+      "bytes": 79874,
+      "sha256": "7d870fd2481497459d9ef43872221ceca1de6f57719d970e0fc6ba47d68b69d0"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-primary-dark.svg",
+      "bytes": 14091,
+      "sha256": "8c2070d2f023ce351425772a52de2405a1ff1c2cd066911114e466e2190a16b2"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-primary-light.png",
+      "bytes": 80490,
+      "sha256": "89f2ca5be0d2ebc4034b70bc0b195c60b507719c985928c43b77b59d02653681"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-primary-light.svg",
+      "bytes": 14091,
+      "sha256": "25572e27179d517fd01fbb344a391af29cb14eed7ece18400daebc73bc8076be"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-vertical-dark.png",
+      "bytes": 75741,
+      "sha256": "75619a2c09078bc8561edb3a334b0e61e35ea52131d8491557bb67018c5f2a08"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-vertical-dark.svg",
+      "bytes": 14177,
+      "sha256": "4f9a0af38c287dfd769a6561ad8b36dbd81d15030b672c4b18e6be656fc54329"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-vertical-light.png",
+      "bytes": 76264,
+      "sha256": "c031126a9a729d42f74dbea5ff3842d8ffdfb9b34d56433628a1c65efce7a294"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-vertical-light.svg",
+      "bytes": 14177,
+      "sha256": "e71bea77f5d95658d214d9c3ef7b65f1e42348be04320d7b322ed0f79a2fbdde"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-vertical-mono-black.png",
+      "bytes": 76812,
+      "sha256": "febe975b3a7bd34ae5d2df9701ee63b13e58fb9d86cc69997d509fe93a1fcc6d"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-vertical-mono-black.svg",
+      "bytes": 14177,
+      "sha256": "e968dd280417669999d1c288483b0087b37bdeaadf74525ec3758c7aec94c174"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-vertical-mono-white.png",
+      "bytes": 76165,
+      "sha256": "0969f6839c3dfac7f5a6fe73c24cbd9ce0c3f8139e355309bbdfe35c756a3322"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-vertical-mono-white.svg",
+      "bytes": 14177,
+      "sha256": "2b2db27905813daed173b01988107819907ea80333e47e74e7d4bafc2767a288"
+    },
+    {
+      "path": "assets/public/lagakami/logos/symbol-dark.png",
+      "bytes": 27147,
+      "sha256": "c80839037d01dca46b9717407c39b057f9acda7011c5978775948f2578bbc5f8"
+    },
+    {
+      "path": "assets/public/lagakami/logos/symbol-dark.svg",
+      "bytes": 463,
+      "sha256": "60d2ba0b1f56a587a7eb48ea64811219eb214b81103ae88213b8ab1a054196d2"
+    },
+    {
+      "path": "assets/public/lagakami/logos/symbol-light.png",
+      "bytes": 27225,
+      "sha256": "13fafa12f375ca43f4595d198c3e8cd1bdcfe05f606d66b705cc12dbd10afe02"
+    },
+    {
+      "path": "assets/public/lagakami/logos/symbol-light.svg",
+      "bytes": 463,
+      "sha256": "544124668319001c2eabada27b2909bfcf3b83fdff848db8f3f694a64cc842bb"
+    },
+    {
+      "path": "assets/public/lagakami/logos/symbol-mono-black.png",
+      "bytes": 27910,
+      "sha256": "8805a951af77607bcfdd113760192e2cd3135317d2457c8fa4265f0e442c83cc"
+    },
+    {
+      "path": "assets/public/lagakami/logos/symbol-mono-black.svg",
+      "bytes": 463,
+      "sha256": "3208f349ee99cdff11d5cf8bf056224466a1a04a262a6db6bdc72582115aa79f"
+    },
+    {
+      "path": "assets/public/lagakami/logos/symbol-mono-white.png",
+      "bytes": 27690,
+      "sha256": "a5745af0c48691cd30a4a34fb0b8e49c769847a115159d9209ba048ce6bd829e"
+    },
+    {
+      "path": "assets/public/lagakami/logos/symbol-mono-white.svg",
+      "bytes": 463,
+      "sha256": "78c91126eeb4e3a7f1c0ed6bcf13087df1faaa2d3405089ab88c4fde8b753531"
+    },
+    {
+      "path": "assets/public/lagakami/logos/wordmark-black.png",
+      "bytes": 41452,
+      "sha256": "fc2c6d0ba6e1efcd1cc632621dbac87f318bfbcb8b1733fb6f4140f2691269ea"
+    },
+    {
+      "path": "assets/public/lagakami/logos/wordmark-black.svg",
+      "bytes": 946,
+      "sha256": "22d121daf6ef7c3a2c6301d078e162ceef092762b7db1c2e8bed294c589e37d5"
+    },
+    {
+      "path": "assets/public/lagakami/logos/wordmark-white.png",
+      "bytes": 41043,
+      "sha256": "74ebac15cc0231117d03228dd67b6297a1f4ebeaa9bcdd40061bc40c853da4bb"
+    },
+    {
+      "path": "assets/public/lagakami/logos/wordmark-white.svg",
+      "bytes": 946,
+      "sha256": "a2152c8baa65a936b35f87e624cdde1c82696a51c5d37b9d0aaa33cc2d65998e"
+    },
+    {
+      "path": "assets/public/lagakami/motion/logo-reveal-dark.svg",
+      "bytes": 14765,
+      "sha256": "0782750b6bc9c07a8442f7936fe53580f9bd604f8c64b73a84d96b19f6b32c55"
+    },
+    {
+      "path": "assets/public/lagakami/motion/logo-reveal-light.svg",
+      "bytes": 14765,
+      "sha256": "e232919abf60d23096b2bb6a42efab4259b12f60caf2b3daeabfa02ec70099d8"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/bracket.svg",
+      "bytes": 297,
+      "sha256": "229fb39e6ab00188336ffff5870b4229c792c144921fb7f4115aad12049d470d"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/calendar.svg",
+      "bytes": 333,
+      "sha256": "bc9d532eac3eeef21046f6ecf874b1496d295d919efbf934768a56382569f592"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/registration.svg",
+      "bytes": 330,
+      "sha256": "7ad1dc0f931f497738a2fcca6447d67fb202b45dc3308e9796c5cbd6e943c18d"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/score.svg",
+      "bytes": 317,
+      "sha256": "9cd6fbcaf8558e7747d13038d5313d5a83b819e24fed0fcc05ae275f575044bd"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/teams.svg",
+      "bytes": 329,
+      "sha256": "f02cefcd2977d7c2bafbb4fbd5a0eae7c71aa882593c4ae86ad41cbbbf727e7a"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/tournament.svg",
+      "bytes": 328,
+      "sha256": "c6837a6a715a0164b285a77cc219520bb511d751a1446d6e99591d782202b503"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/volleyball.svg",
+      "bytes": 381,
+      "sha256": "3d4f3aef93f4fde3747ec493b75d5d64ff97db925eb9a1d239770d698438d326"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/wallet.svg",
+      "bytes": 322,
+      "sha256": "30b4cc572e2b40b4d747cc8af3f609eee796815c10f0f25bbe709897078ac31b"
+    },
+    {
+      "path": "reference/LAGAKAMI-Ivory-Rally-Motion.html",
+      "bytes": 256634,
+      "sha256": "f99206a64556410e87744d2f9bdf1a40d70d9c1f67288d362f17ef57e907c327"
+    },
+    {
+      "path": "reference/brand-kit-notes.md",
+      "bytes": 3020,
+      "sha256": "04191b30604162fdc8c85aa3df294c76258f368ed8a719f5663a9c42ed433c28"
+    },
+    {
+      "path": "reference/brand-preview.png",
+      "bytes": 136152,
+      "sha256": "5afec0df65cd3dcb9be4a01aec847e2a7ca6308050b39d8c42aeb8172043478c"
+    },
+    {
+      "path": "reference/brand-tokens-original.css",
+      "bytes": 639,
+      "sha256": "9e5d54f15edd83fde816ed228cf759578cbd6e537ab02811c924778aca0f99dc"
+    },
+    {
+      "path": "reference/brand-tokens-original.json",
+      "bytes": 822,
+      "sha256": "95eee3b844be89a3abd138e10966f62d72f4880ed99640c58f3620b0fdd06bbc"
+    },
+    {
+      "path": "reference/motion-reference.css",
+      "bytes": 8659,
+      "sha256": "bc63782b918c97cddbe6e994af7f643e5f69e0187a0ebf268c01fb9321e43510"
+    },
+    {
+      "path": "reference/motion-reference.js",
+      "bytes": 3480,
+      "sha256": "d89a12b19ade6e67885bc23d6fa2eac1f2c723b07ad4e1fc80534c30acc4c0d2"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Motion-Preview.mp4",
+      "bytes": 1321256,
+      "sha256": "940320e116cea8d549466f6406e6d43c553388e777ef67341ec2c0b70f8a74c6"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Motion-desktop.png",
+      "bytes": 908652,
+      "sha256": "194afe825427c24369574a00535f31174ac88ddd54dd00cecd2ef5283c54c4ce"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Motion-mobile.png",
+      "bytes": 175096,
+      "sha256": "50d9f82e212258527acaaff93ed61c5f2d41a70250e409a0f2a5a1f52462562a"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-bracket.png",
+      "bytes": 297017,
+      "sha256": "6f9667b34c7357933563480bf89a9fa69fa47c36b9544c84496b39a929646f75"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-desktop-full.png",
+      "bytes": 1374178,
+      "sha256": "9e766c695c2ade8be86fff885140a76585d95eab75e7535cbaa91a0627f1dff6"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-matchcenter.png",
+      "bytes": 319917,
+      "sha256": "46e7500f643bc8987416e92b312266c0c369b52b30ccb61f06d124bd41405fb8"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-mobile-bracket.png",
+      "bytes": 209061,
+      "sha256": "b194a8fd0e157e609461368f26b47e829dd27bb378945782ceb840f5429a38d4"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-mobile-full.png",
+      "bytes": 538725,
+      "sha256": "079974cfcf4e4cb304ea8c7e79793beb00fb9d5fab19b8eb9c780cb51f1efc59"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-mobile-matchcenter.png",
+      "bytes": 227585,
+      "sha256": "c1fd4f3053e1049b6f0161996826e858461a055d11dfd6b37fb53a2c298a1ab3"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-mobile-registration.png",
+      "bytes": 125005,
+      "sha256": "01e6c6a0862cdbbb369fe11ad663a536a1be469ba6cdd3828a53c6216362f538"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-mobile-turnamen.png",
+      "bytes": 312112,
+      "sha256": "ce805d61b4186351ab3d59bbd5bb582c01d4d6f07e258184bf1d542a68fb791b"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-registration.png",
+      "bytes": 183412,
+      "sha256": "4a67504e12bde8b44a8afb90f49d91436482aa6ba87ec206183975fe57d09bdb"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-success.png",
+      "bytes": 75712,
+      "sha256": "64c27b58e7df38782747beae34a52dae0979a5f28ec1e2d854ed9380a0d29e79"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Volleyball-turnamen.png",
+      "bytes": 391209,
+      "sha256": "dc503c1c460b98c21404653ac32686007591c99b1d214c3cbe9d57774023787e"
+    }
+  ]
+}

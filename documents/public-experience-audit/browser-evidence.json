@@ -1,0 +1,1150 @@
+{
+  "routes": [
+    {
+      "label": "home",
+      "route": "/",
+      "status": 200,
+      "viewport": 1440,
+      "title": "LAGAKAMI — Platform Manajemen Turnamen Bola Voli",
+      "h1": [
+        "Satu arenaSatu ArenaSemua lagaSemua Laga"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 1440,
+      "font": "Sora, Inter, Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "directory",
+      "route": "/turnamen",
+      "status": 200,
+      "viewport": 1440,
+      "title": "Daftar Turnamen Olahraga | LAGAKAMI",
+      "h1": [
+        "Temukan turnamen."
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 1440,
+      "font": "Sora, Inter, Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "overview",
+      "route": "/turnamen/voli-antar-desa-2026",
+      "status": 200,
+      "viewport": 1440,
+      "title": "Turnamen Voli Antar Desa Cup 2026 — Bagan & Jadwal Pertandingan Resmi | LAGAKAMI",
+      "h1": [
+        "Turnamen Voli Antar Desa Cup 2026."
+      ],
+      "canonical": null,
+      "description": true,
+      "og": true,
+      "ogImage": true,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 1440,
+      "font": "\"Rally Sora\", Sora, Inter, Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "registration",
+      "route": "/turnamen/voli-antar-desa-2026/daftar",
+      "status": 200,
+      "viewport": 1440,
+      "title": "Pendaftaran tim — Turnamen Voli Antar Desa Cup 2026 | LAGAKAMI",
+      "h1": [
+        "Turnamen Voli Antar Desa Cup 2026"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 1440,
+      "font": "\"Rally Sora\", Sora, Inter, Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "login",
+      "route": "/login",
+      "status": 200,
+      "viewport": 1440,
+      "title": "Masuk ke akun panitia | LAGAKAMI",
+      "h1": [
+        "Masuk ke akun"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 1440,
+      "font": "\"Locker Sora\", Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "register",
+      "route": "/register",
+      "status": 200,
+      "viewport": 1440,
+      "title": "Buat akun panitia | LAGAKAMI",
+      "h1": [
+        "Buat akun panitia"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 1440,
+      "font": "\"Locker Sora\", Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "not-found",
+      "route": "/turnamen/audit-slug-tidak-ada-19dc",
+      "status": 200,
+      "viewport": 1440,
+      "title": "Turnamen Tidak Ditemukan | LAGAKAMI",
+      "h1": [
+        "404"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": "noindex",
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 1440,
+      "font": "\"Archivo Black\", \"Archivo Black Fallback\", sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "home",
+      "route": "/",
+      "status": 200,
+      "viewport": 390,
+      "title": "LAGAKAMI — Platform Manajemen Turnamen Bola Voli",
+      "h1": [
+        "Satu arenaSatu ArenaSemua lagaSemua Laga"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 390,
+      "font": "Sora, Inter, Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "directory",
+      "route": "/turnamen",
+      "status": 200,
+      "viewport": 390,
+      "title": "Daftar Turnamen Olahraga | LAGAKAMI",
+      "h1": [
+        "Temukan turnamen."
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 390,
+      "font": "Sora, Inter, Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "overview",
+      "route": "/turnamen/voli-antar-desa-2026",
+      "status": 200,
+      "viewport": 390,
+      "title": "Turnamen Voli Antar Desa Cup 2026 — Bagan & Jadwal Pertandingan Resmi | LAGAKAMI",
+      "h1": [
+        "Turnamen Voli Antar Desa Cup 2026."
+      ],
+      "canonical": null,
+      "description": true,
+      "og": true,
+      "ogImage": true,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 390,
+      "font": "\"Rally Sora\", Sora, Inter, Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "registration",
+      "route": "/turnamen/voli-antar-desa-2026/daftar",
+      "status": 200,
+      "viewport": 390,
+      "title": "Pendaftaran tim — Turnamen Voli Antar Desa Cup 2026 | LAGAKAMI",
+      "h1": [
+        "Turnamen Voli Antar Desa Cup 2026"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 390,
+      "font": "\"Rally Sora\", Sora, Inter, Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "login",
+      "route": "/login",
+      "status": 200,
+      "viewport": 390,
+      "title": "Masuk ke akun panitia | LAGAKAMI",
+      "h1": [
+        "Masuk ke akun"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 390,
+      "font": "\"Locker Sora\", Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "register",
+      "route": "/register",
+      "status": 200,
+      "viewport": 390,
+      "title": "Buat akun panitia | LAGAKAMI",
+      "h1": [
+        "Buat akun panitia"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": null,
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 390,
+      "font": "\"Locker Sora\", Arial, sans-serif",
+      "brokenImages": 0
+    },
+    {
+      "label": "not-found",
+      "route": "/turnamen/audit-slug-tidak-ada-19dc",
+      "status": 200,
+      "viewport": 390,
+      "title": "Turnamen Tidak Ditemukan | LAGAKAMI",
+      "h1": [
+        "404"
+      ],
+      "canonical": null,
+      "description": true,
+      "og": false,
+      "ogImage": false,
+      "robots": "noindex",
+      "structured": false,
+      "icons": [
+        "/favicon.ico?favicon.2vob68tjqpejf.ico",
+        "/lagakami/icons/favicon.svg"
+      ],
+      "width": 390,
+      "font": "\"Archivo Black\", \"Archivo Black Fallback\", sans-serif",
+      "brokenImages": 0
+    }
+  ],
+  "checks": [
+    {
+      "name": "home 1440",
+      "status": "PASS",
+      "value": [
+        "Satu arenaSatu ArenaSemua lagaSemua Laga"
+      ]
+    },
+    {
+      "name": "directory 1440",
+      "status": "PASS",
+      "value": [
+        "Temukan turnamen."
+      ]
+    },
+    {
+      "name": "overview 1440",
+      "status": "PASS",
+      "value": [
+        "Turnamen Voli Antar Desa Cup 2026."
+      ]
+    },
+    {
+      "name": "registration 1440",
+      "status": "PASS",
+      "value": [
+        "Turnamen Voli Antar Desa Cup 2026"
+      ]
+    },
+    {
+      "name": "login 1440",
+      "status": "PASS",
+      "value": [
+        "Masuk ke akun"
+      ]
+    },
+    {
+      "name": "register 1440",
+      "status": "PASS",
+      "value": [
+        "Buat akun panitia"
+      ]
+    },
+    {
+      "name": "not-found 1440",
+      "status": "FAIL",
+      "message": "Expected values to be strictly equal:"
+    },
+    {
+      "name": "jadwal-hasil 1440",
+      "status": "PASS",
+      "value": {
+        "heading": "Jadwal & hasil pertandingan",
+        "width": 1440
+      }
+    },
+    {
+      "name": "bagan 1440",
+      "status": "PASS",
+      "value": {
+        "heading": "Bagan pertandingan",
+        "width": 1440
+      }
+    },
+    {
+      "name": "peserta 1440",
+      "status": "PASS",
+      "value": {
+        "heading": "Tim peserta",
+        "width": 1440
+      }
+    },
+    {
+      "name": "informasi 1440",
+      "status": "PASS",
+      "value": {
+        "heading": "Informasi turnamen",
+        "width": 1440
+      }
+    },
+    {
+      "name": "home 390",
+      "status": "PASS",
+      "value": [
+        "Satu arenaSatu ArenaSemua lagaSemua Laga"
+      ]
+    },
+    {
+      "name": "directory 390",
+      "status": "PASS",
+      "value": [
+        "Temukan turnamen."
+      ]
+    },
+    {
+      "name": "overview 390",
+      "status": "PASS",
+      "value": [
+        "Turnamen Voli Antar Desa Cup 2026."
+      ]
+    },
+    {
+      "name": "registration 390",
+      "status": "PASS",
+      "value": [
+        "Turnamen Voli Antar Desa Cup 2026"
+      ]
+    },
+    {
+      "name": "login 390",
+      "status": "PASS",
+      "value": [
+        "Masuk ke akun"
+      ]
+    },
+    {
+      "name": "register 390",
+      "status": "PASS",
+      "value": [
+        "Buat akun panitia"
+      ]
+    },
+    {
+      "name": "not-found 390",
+      "status": "FAIL",
+      "message": "Expected values to be strictly equal:"
+    },
+    {
+      "name": "jadwal-hasil 390",
+      "status": "PASS",
+      "value": {
+        "heading": "Jadwal & hasil pertandingan",
+        "width": 390
+      }
+    },
+    {
+      "name": "bagan 390",
+      "status": "PASS",
+      "value": {
+        "heading": "Bagan pertandingan",
+        "width": 390
+      }
+    },
+    {
+      "name": "peserta 390",
+      "status": "PASS",
+      "value": {
+        "heading": "Tim peserta",
+        "width": 390
+      }
+    },
+    {
+      "name": "informasi 390",
+      "status": "PASS",
+      "value": {
+        "heading": "Informasi turnamen",
+        "width": 390
+      }
+    },
+    {
+      "name": "landscape mobile bracket",
+      "status": "PASS"
+    },
+    {
+      "name": "mobile menu keyboard and links",
+      "status": "PASS",
+      "value": {
+        "links": [
+          "/",
+          "/turnamen",
+          "/#pertandingan",
+          "/#tentang",
+          "/login"
+        ]
+      }
+    },
+    {
+      "name": "directory search empty and filters",
+      "status": "PASS",
+      "value": {
+        "categoryOptions": 4,
+        "statusLinks": 4,
+        "visibleCards": 0
+      }
+    },
+    {
+      "name": "directory categories status and direct navigation",
+      "status": "PASS",
+      "value": {
+        "status": [
+          "/turnamen",
+          "/turnamen?status=buka",
+          "/turnamen?status=berlangsung",
+          "/turnamen?status=selesai"
+        ],
+        "categoryCount": 3
+      }
+    },
+    {
+      "name": "login/register validation & visibility",
+      "status": "FAIL",
+      "message": "locator.waitFor: Timeout 3500ms exceeded."
+    },
+    {
+      "name": "directory and route boundaries",
+      "status": "PASS",
+      "value": {
+        "/robots.txt": {
+          "http": 404,
+          "location": null
+        },
+        "/sitemap.xml": {
+          "http": 404,
+          "location": null
+        },
+        "/lupa-kata-sandi": {
+          "http": 404,
+          "location": null
+        },
+        "/turnamen/audit-slug-tidak-ada-19dc/daftar": {
+          "http": 200,
+          "location": null
+        },
+        "/api/upload": {
+          "http": 405,
+          "location": null
+        },
+        "/admin/dashboard": {
+          "http": 307,
+          "location": "/login"
+        }
+      }
+    },
+    {
+      "name": "schedule filters & match dialog keyboard",
+      "status": "FAIL",
+      "message": "The expression evaluated to a falsy value:"
+    },
+    {
+      "name": "participant search",
+      "status": "PASS",
+      "value": {
+        "teams": 10
+      }
+    },
+    {
+      "name": "bracket actual controls zoom/pan/fullscreen",
+      "status": "PASS",
+      "value": {
+        "fit": "28%",
+        "scroll": {
+          "left": 180,
+          "width": 1042,
+          "client": 330
+        },
+        "rounds": 4,
+        "cards": 15,
+        "pools": 3,
+        "connectors": 22
+      }
+    },
+    {
+      "name": "actual PDF both editions from second pool",
+      "status": "PASS"
+    },
+    {
+      "name": "share dialog & targets 1440",
+      "status": "FAIL",
+      "message": "locator.click: Timeout 3500ms exceeded."
+    },
+    {
+      "name": "share dialog & targets 390",
+      "status": "FAIL",
+      "message": "locator.click: Timeout 3500ms exceeded."
+    }
+  ],
+  "responsive": [
+    {
+      "name": "home",
+      "width": 320,
+      "status": 200,
+      "documentWidth": 320
+    },
+    {
+      "name": "directory",
+      "width": 320,
+      "status": 200,
+      "documentWidth": 320
+    },
+    {
+      "name": "overview",
+      "width": 320,
+      "status": 200,
+      "documentWidth": 320
+    },
+    {
+      "name": "registration",
+      "width": 320,
+      "status": 200,
+      "documentWidth": 320
+    },
+    {
+      "name": "login",
+      "width": 320,
+      "status": 200,
+      "documentWidth": 320
+    },
+    {
+      "name": "register",
+      "width": 320,
+      "status": 200,
+      "documentWidth": 320
+    },
+    {
+      "name": "bracket",
+      "width": 320,
+      "status": 200,
+      "documentWidth": 320
+    },
+    {
+      "name": "home",
+      "width": 360,
+      "status": 200,
+      "documentWidth": 360
+    },
+    {
+      "name": "directory",
+      "width": 360,
+      "status": 200,
+      "documentWidth": 360
+    },
+    {
+      "name": "overview",
+      "width": 360,
+      "status": 200,
+      "documentWidth": 360
+    },
+    {
+      "name": "registration",
+      "width": 360,
+      "status": 200,
+      "documentWidth": 360
+    },
+    {
+      "name": "login",
+      "width": 360,
+      "status": 200,
+      "documentWidth": 360
+    },
+    {
+      "name": "register",
+      "width": 360,
+      "status": 200,
+      "documentWidth": 360
+    },
+    {
+      "name": "bracket",
+      "width": 360,
+      "status": 200,
+      "documentWidth": 360
+    },
+    {
+      "name": "home",
+      "width": 430,
+      "status": 200,
+      "documentWidth": 430
+    },
+    {
+      "name": "directory",
+      "width": 430,
+      "status": 200,
+      "documentWidth": 430
+    },
+    {
+      "name": "overview",
+      "width": 430,
+      "status": 200,
+      "documentWidth": 430
+    },
+    {
+      "name": "registration",
+      "width": 430,
+      "status": 200,
+      "documentWidth": 430
+    },
+    {
+      "name": "login",
+      "width": 430,
+      "status": 200,
+      "documentWidth": 430
+    },
+    {
+      "name": "register",
+      "width": 430,
+      "status": 200,
+      "documentWidth": 430
+    },
+    {
+      "name": "bracket",
+      "width": 430,
+      "status": 200,
+      "documentWidth": 430
+    },
+    {
+      "name": "home",
+      "width": 768,
+      "status": 200,
+      "documentWidth": 768
+    },
+    {
+      "name": "directory",
+      "width": 768,
+      "status": 200,
+      "documentWidth": 768
+    },
+    {
+      "name": "overview",
+      "width": 768,
+      "status": 200,
+      "documentWidth": 768
+    },
+    {
+      "name": "registration",
+      "width": 768,
+      "status": 200,
+      "documentWidth": 768
+    },
+    {
+      "name": "login",
+      "width": 768,
+      "status": 200,
+      "documentWidth": 768
+    },
+    {
+      "name": "register",
+      "width": 768,
+      "status": 200,
+      "documentWidth": 768
+    },
+    {
+      "name": "bracket",
+      "width": 768,
+      "status": 200,
+      "documentWidth": 768
+    },
+    {
+      "name": "home",
+      "width": 1024,
+      "status": 200,
+      "documentWidth": 1024
+    },
+    {
+      "name": "directory",
+      "width": 1024,
+      "status": 200,
+      "documentWidth": 1024
+    },
+    {
+      "name": "overview",
+      "width": 1024,
+      "status": 200,
+      "documentWidth": 1024
+    },
+    {
+      "name": "registration",
+      "width": 1024,
+      "status": 200,
+      "documentWidth": 1024
+    },
+    {
+      "name": "login",
+      "width": 1024,
+      "status": 200,
+      "documentWidth": 1024
+    },
+    {
+      "name": "register",
+      "width": 1024,
+      "status": 200,
+      "documentWidth": 1024
+    },
+    {
+      "name": "bracket",
+      "width": 1024,
+      "status": 200,
+      "documentWidth": 1024
+    },
+    {
+      "name": "home",
+      "width": 1920,
+      "status": 200,
+      "documentWidth": 1920
+    },
+    {
+      "name": "directory",
+      "width": 1920,
+      "status": 200,
+      "documentWidth": 1920
+    },
+    {
+      "name": "overview",
+      "width": 1920,
+      "status": 200,
+      "documentWidth": 1920
+    },
+    {
+      "name": "registration",
+      "width": 1920,
+      "status": 200,
+      "documentWidth": 1920
+    },
+    {
+      "name": "login",
+      "width": 1920,
+      "status": 200,
+      "documentWidth": 1920
+    },
+    {
+      "name": "register",
+      "width": 1920,
+      "status": 200,
+      "documentWidth": 1920
+    },
+    {
+      "name": "bracket",
+      "width": 1920,
+      "status": 200,
+      "documentWidth": 1920
+    }
+  ],
+  "downloads": [
+    {
+      "kind": "PDF Digital",
+      "filename": "turnamen-voli-antar-desa-cup-2026-bagan-digital-lagakami.pdf",
+      "bytes": 836213
+    },
+    {
+      "kind": "PDF Cetak",
+      "filename": "turnamen-voli-antar-desa-cup-2026-bagan-print-lagakami.pdf",
+      "bytes": 843410
+    },
+    {
+      "kind": "QR Turnamen",
+      "filename": "QR-voli-antar-desa-2026-tournament.png",
+      "bytes": 8472
+    },
+    {
+      "kind": "Poster Turnamen",
+      "filename": "Poster-QR-voli-antar-desa-2026-tournament.png",
+      "bytes": 53399
+    },
+    {
+      "kind": "QR Bagan",
+      "filename": "QR-voli-antar-desa-2026-bracket.png",
+      "bytes": 8613
+    },
+    {
+      "kind": "Poster Bagan",
+      "filename": "Poster-QR-voli-antar-desa-2026-bracket.png",
+      "bytes": 56154
+    },
+    {
+      "kind": "QR Pendaftaran",
+      "filename": "QR-voli-antar-desa-2026-registration.png",
+      "bytes": 8501
+    },
+    {
+      "kind": "Poster Pendaftaran",
+      "filename": "Poster-QR-voli-antar-desa-2026-registration.png",
+      "bytes": 57364
+    }
+  ],
+  "browser": [
+    {
+      "page": "/login",
+      "type": "console-error",
+      "kind": "A tree hydrated but some attributes of the server rendered HTML didn't match the"
+    },
+    {
+      "page": "/login",
+      "type": "console-error",
+      "kind": "Failed to load resource"
+    },
+    {
+      "page": "/login",
+      "type": "console-error",
+      "kind": "A tree hydrated but some attributes of the server rendered HTML didn't match the"
+    },
+    {
+      "page": "/login",
+      "type": "console-error",
+      "kind": "Failed to load resource"
+    },
+    {
+      "page": "/register",
+      "type": "console-error",
+      "kind": "A tree hydrated but some attributes of the server rendered HTML didn't match the"
+    },
+    {
+      "page": "/register",
+      "type": "console-error",
+      "kind": "Failed to load resource"
+    }
+  ],
+  "perf": [
+    {
+      "name": "home",
+      "lcpMs": 336,
+      "layoutShiftSum": 0,
+      "navMs": 103,
+      "resources": 22,
+      "jsBytes": 817286,
+      "cssBytes": 20954
+    },
+    {
+      "name": "directory",
+      "lcpMs": 340,
+      "layoutShiftSum": 0.013509837962962965,
+      "navMs": 214,
+      "resources": 20,
+      "jsBytes": 816052,
+      "cssBytes": 20954
+    },
+    {
+      "name": "overview",
+      "lcpMs": 2600,
+      "layoutShiftSum": 0.056303650907037685,
+      "navMs": 342,
+      "resources": 29,
+      "jsBytes": 895389,
+      "cssBytes": 33022
+    },
+    {
+      "name": "registration",
+      "lcpMs": 1312,
+      "layoutShiftSum": 0.008783925148292824,
+      "navMs": 374,
+      "resources": 31,
+      "jsBytes": 1047826,
+      "cssBytes": 26184
+    },
+    {
+      "name": "login",
+      "lcpMs": 376,
+      "layoutShiftSum": 0.00020513246219671643,
+      "navMs": 181,
+      "resources": 30,
+      "jsBytes": 1230019,
+      "cssBytes": 19758
+    },
+    {
+      "name": "register",
+      "lcpMs": 332,
+      "layoutShiftSum": 0.00019795114441336593,
+      "navMs": 198,
+      "resources": 29,
+      "jsBytes": 1230880,
+      "cssBytes": 19758
+    },
+    {
+      "name": "not-found",
+      "lcpMs": 340,
+      "layoutShiftSum": 0.017950279706790126,
+      "navMs": 265,
+      "resources": 27,
+      "jsBytes": 895389,
+      "cssBytes": 33022
+    }
+  ],
+  "protected": [
+    {
+      "route": "/",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cache-control": "no-cache, must-revalidate"
+      }
+    },
+    {
+      "route": "/turnamen",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cache-control": "no-cache, must-revalidate"
+      }
+    },
+    {
+      "route": "/turnamen/voli-antar-desa-2026",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cache-control": "no-cache, must-revalidate"
+      }
+    },
+    {
+      "route": "/turnamen/voli-antar-desa-2026/daftar",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cache-control": "no-cache, must-revalidate"
+      }
+    },
+    {
+      "route": "/login",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cache-control": "no-cache, must-revalidate"
+      }
+    },
+    {
+      "route": "/register",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cache-control": "no-cache, must-revalidate"
+      }
+    },
+    {
+      "route": "/turnamen/audit-slug-tidak-ada-19dc",
+      "headers": {
+        "content-security-policy": null,
+        "strict-transport-security": null,
+        "x-frame-options": null,
+        "x-content-type-options": null,
+        "referrer-policy": null,
+        "permissions-policy": null,
+        "cache-control": "no-cache, must-revalidate"
+      }
+    },
+    {
+      "/robots.txt": {
+        "http": 404,
+        "location": null
+      },
+      "/sitemap.xml": {
+        "http": 404,
+        "location": null
+      },
+      "/lupa-kata-sandi": {
+        "http": 404,
+        "location": null
+      },
+      "/turnamen/audit-slug-tidak-ada-19dc/daftar": {
+        "http": 200,
+        "location": null
+      },
+      "/api/upload": {
+        "http": 405,
+        "location": null
+      },
+      "/admin/dashboard": {
+        "http": 307,
+        "location": "/login"
+      }
+    }
+  ],
+  "retest": [
+    {
+      "name": "login/register validation & visibility",
+      "status": "PASS",
+      "value": "Client validation, no requests sent"
+    },
+    {
+      "name": "schedule filters & match dialog keyboard",
+      "status": "PASS",
+      "value": {
+        "modalFocus": [
+          true,
+          false,
+          true,
+          true
+        ],
+        "restored": true,
+        "filters": [
+          6,
+          2
+        ],
+        "rows": 9
+      }
+    },
+    {
+      "name": "share dialog & targets 1440",
+      "status": "PASS",
+      "value": {
+        "Turnamen": "/turnamen/voli-antar-desa-2026",
+        "Bagan": "/turnamen/voli-antar-desa-2026#bagan",
+        "Pendaftaran": "/turnamen/voli-antar-desa-2026/daftar"
+      }
+    },
+    {
+      "name": "share dialog & targets 390",
+      "status": "PASS",
+      "value": {
+        "Turnamen": "/turnamen/voli-antar-desa-2026",
+        "Bagan": "/turnamen/voli-antar-desa-2026#bagan",
+        "Pendaftaran": "/turnamen/voli-antar-desa-2026/daftar"
+      }
+    }
+  ]
+}

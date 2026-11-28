@@ -1,0 +1,101 @@
+{
+  "cases": {
+    "live-five-long-name": {
+      "status": "PASS",
+      "value": {
+        "scoreboard": "Live\nSemifinal · Laga #1\nLapangan 1\n14 Okt 2026 · 13:00 WIB\nTI\nTim VoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantara\n11\nSet 5\n2–2\nSet dimenangkan\nTI\nTim Sintetis 1\n9\nSkor per set dan jumlah set dimenangkan\nTim\tSet 1\tSet 2\tSet 3\tSet 4\tSet 5\tMenang\nTim VoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraVoliNusantaraV",
+        "width": 390
+      }
+    },
+    "draft-exclusion": {
+      "status": "PASS",
+      "value": {
+        "listed": 0,
+        "directStatus": 200,
+        "notFound": true
+      }
+    },
+    "draft-bracket-policy": {
+      "status": "PASS",
+      "value": {
+        "cardsForDraft": 3,
+        "download": 1
+      }
+    },
+    "empty-bracket": {
+      "status": "PASS"
+    },
+    "server-error": {
+      "status": "PASS",
+      "value": {
+        "leaksSyntheticCause": false
+      }
+    },
+    "register-audit-free": {
+      "status": "PASS",
+      "value": {
+        "confirmed": true,
+        "paymentMentioned": false,
+        "access": 390
+      }
+    },
+    "register-audit-paid-5": {
+      "status": "PASS",
+      "value": {
+        "confirmed": true,
+        "paymentMentioned": true,
+        "access": 390
+      }
+    }
+  },
+  "perf": [
+    {
+      "route": "/",
+      "status": 200,
+      "lcpMs": 724,
+      "ttfbMs": 450,
+      "jsBytes": 330038,
+      "cssBytes": 26439
+    },
+    {
+      "route": "/turnamen",
+      "status": 200,
+      "lcpMs": 200,
+      "ttfbMs": 86,
+      "jsBytes": 146478,
+      "cssBytes": 23488
+    },
+    {
+      "route": "/turnamen/audit-paid-5",
+      "status": 200,
+      "lcpMs": 408,
+      "ttfbMs": 126,
+      "jsBytes": 181949,
+      "cssBytes": 25890
+    },
+    {
+      "route": "/turnamen/audit-free/daftar",
+      "status": 200,
+      "lcpMs": 352,
+      "ttfbMs": 192,
+      "jsBytes": 261913,
+      "cssBytes": 23488
+    },
+    {
+      "route": "/login",
+      "status": 200,
+      "lcpMs": 160,
+      "ttfbMs": 17,
+      "jsBytes": 328354,
+      "cssBytes": 17537
+    },
+    {
+      "route": "/register",
+      "status": 200,
+      "lcpMs": 148,
+      "ttfbMs": 29,
+      "jsBytes": 328354,
+      "cssBytes": 17537
+    }
+  ]
+}

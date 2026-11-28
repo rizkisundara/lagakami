@@ -1,0 +1,51 @@
+{
+  "brand": {
+    "name": "LAGAKAMI",
+    "concept": "Liga Module",
+    "tagline": "Satu Arena. Semua Laga."
+  },
+  "color": {
+    "arenaBlack": "#0B0F14",
+    "limeSport": "#A6FF00",
+    "ivory": "#F5F6F7",
+    "surfaceDark": "#232A34",
+    "muted": "#3C4653",
+    "info": "#0D6EFD",
+    "danger": "#FF5A5F"
+  },
+  "typography": {
+    "interface": [
+      "Sora",
+      "system-ui",
+      "sans-serif"
+    ],
+    "weights": [
+      400,
+      600,
+      800
+    ],
+    "wordmark": "Outlined from approved reference; do not typeset as live text"
+  },
+  "spacing": [
+    4,
+    8,
+    12,
+    16,
+    24,
+    32,
+    48,
+    64,
+    96
+  ],
+  "radius": {
+    "small": 6,
+    "medium": 12,
+    "large": 20
+  },
+  "motion": {
+    "fastMs": 140,
+    "standardMs": 220,
+    "logoRevealMs": 950,
+    "reducedMotion": true
+  }
+}

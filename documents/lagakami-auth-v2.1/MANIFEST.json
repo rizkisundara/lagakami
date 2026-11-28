@@ -1,0 +1,102 @@
+[
+  {
+    "path": "DESIGN_SPEC.md",
+    "bytes": 4478,
+    "sha256": "ac93f439a3e13e6b8c92aec1a7da054e9967346c1b7ed8e275f989c055469ba4"
+  },
+  {
+    "path": "IMPLEMENTATION_PROMPT.md",
+    "bytes": 4644,
+    "sha256": "6c4028efcbffba562808192706e6e3ac0b52ff909bf3e60d117765698231f4b3"
+  },
+  {
+    "path": "QA.md",
+    "bytes": 1958,
+    "sha256": "31fcef294b8f86867d0d6973249d2dd03ede65fca0b19f99700d50bcbe65409e"
+  },
+  {
+    "path": "START_HERE.md",
+    "bytes": 2404,
+    "sha256": "ec0d312d9b046f8a83110a65d9b2f046b6d58367fbe12a6a42b99298aa4998d0"
+  },
+  {
+    "path": "assets/auth-locker-desktop.webp",
+    "bytes": 122724,
+    "sha256": "46d89c4c89900779bf94cf544dcec8c859d46e682cb705d0f8a55a0d8b420b02"
+  },
+  {
+    "path": "assets/auth-locker-mobile.webp",
+    "bytes": 49054,
+    "sha256": "57949111db69b6e7ae1acd1783ef22009726f60cfe13f76aa550c2147ef55133"
+  },
+  {
+    "path": "assets/auth-tokens.css",
+    "bytes": 433,
+    "sha256": "4138870b42bd7f8bb4786b08cc7f8f2bd79d7a35077f3613c0b472a90029f1d5"
+  },
+  {
+    "path": "assets/court-grid.svg",
+    "bytes": 409,
+    "sha256": "034277a1b128e6dca71bbaa19670cf5b3897ecef4154117ac94c740dbc3c6e95"
+  },
+  {
+    "path": "assets/favicon.svg",
+    "bytes": 563,
+    "sha256": "bbfb9f23e303a376c80b0b10a0b8e11ab540d1c8fd17fb42db987d083c9ef3b2"
+  },
+  {
+    "path": "assets/logo-horizontal-dark.svg",
+    "bytes": 1317,
+    "sha256": "1254c59dd4d319147c83561481cb392b449b16b6fa9975c982e908d379526482"
+  },
+  {
+    "path": "assets/logo-horizontal-light.svg",
+    "bytes": 1317,
+    "sha256": "7d4a66a2687f9be9c74ba71d443c66807cc45b9799e8b80ec83b4f964b945435"
+  },
+  {
+    "path": "assets/supergraphic-outline.svg",
+    "bytes": 554,
+    "sha256": "338a7148d03e2b8c8fbc9207e50b78231f793107f13e2395aed20b374aef26a0"
+  },
+  {
+    "path": "reference/LAGAKAMI-Auth-Ivory-Rally-V2.1.html",
+    "bytes": 253083,
+    "sha256": "b0ce857c51a455393ebe970f04a60708dfe1dd1309ae0e49138d6e97eead85dc"
+  },
+  {
+    "path": "reference/approved-jersey-artwork.png",
+    "bytes": 1932032,
+    "sha256": "ba047fe5f049935966adde2965ed9a72e6f8478262018bb5ea1f8e5d911c48ed"
+  },
+  {
+    "path": "reference/concept-only/login-concept.png",
+    "bytes": 1781461,
+    "sha256": "69056a76823e546b2d1f1ec1aa47334ae0f0791179d3bcdee180a2bb6b970664"
+  },
+  {
+    "path": "reference/concept-only/register-concept.png",
+    "bytes": 1661358,
+    "sha256": "3b16748248e5ad7eb9b877987bb388e845af6b81fda03b639b69fecabaa4263d"
+  },
+  {
+    "path": "reference/login-1440.png",
+    "bytes": 670165,
+    "sha256": "57a6524d7d68bf7f58c22cb2aa3d8e95edf79ab079378ccc82b4b8ad28878986"
+  },
+  {
+    "path": "reference/login-390.png",
+    "bytes": 122090,
+    "sha256": "aa16fb982d262bc232b8f21e3dfb56b97ece48596302413538cc98d8e128395c"
+  },
+  {
+    "path": "reference/register-1440.png",
+    "bytes": 675315,
+    "sha256": "6beb5337cda05795c736b83641e5b3e48dab78b0c1742204a2a36e596ceecb3a"
+  },
+  {
+    "path": "reference/register-390.png",
+    "bytes": 131345,
+    "sha256": "71ada508918f35b26abc43f7c5f8851ee28e7cd688c465824882d2c33178c553"
+  }
+]

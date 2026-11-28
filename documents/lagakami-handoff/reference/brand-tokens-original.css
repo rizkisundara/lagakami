@@ -1,0 +1,5 @@
+/* Brand foundation. Load Sora from your licensed font source. */
+:root{--lk-arena-black:#0B0F14;--lk-lime-sport:#A6FF00;--lk-ivory:#F5F6F7;--lk-surface-dark:#232A34;--lk-muted:#3C4653;--lk-info:#0D6EFD;--lk-danger:#FF5A5F;--lk-font-ui:Sora,system-ui,sans-serif;--lk-radius-sm:6px;--lk-radius-md:12px;--lk-radius-lg:20px;--lk-motion-fast:140ms;--lk-motion-standard:220ms}
+.lk-brand-button{background:var(--lk-lime-sport);color:var(--lk-arena-black)}
+.lk-brand-link{color:var(--lk-arena-black);text-decoration:underline;text-underline-offset:.2em}
+@media(prefers-reduced-motion:reduce){:root{--lk-motion-fast:0ms;--lk-motion-standard:0ms}}

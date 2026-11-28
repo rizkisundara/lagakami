@@ -1,0 +1,152 @@
+{
+  "routes": [],
+  "links": {
+    "home": [
+      {
+        "name": "Temukan turnamen",
+        "target": "/turnamen"
+      },
+      {
+        "name": "Portal panitia",
+        "target": "/login"
+      },
+      {
+        "name": "Belum ada pertandingan berlangsung Lihat jadwal →",
+        "target": "#pertandingan"
+      },
+      {
+        "name": "Daftar tim",
+        "target": "/turnamen"
+      },
+      {
+        "name": "Live score",
+        "target": "#pertandingan"
+      },
+      {
+        "name": "Jadwal & hasil",
+        "target": "#pertandingan"
+      },
+      {
+        "name": "Bagan",
+        "target": "/turnamen"
+      },
+      {
+        "name": "Semua pertandingan",
+        "target": "/turnamen"
+      },
+      {
+        "name": "Pilih turnamen untuk melihat jadwal dan hasil.",
+        "target": "/turnamen"
+      },
+      {
+        "name": "Semua turnamen",
+        "target": "/turnamen"
+      },
+      {
+        "name": "Dari pengundian hingga final.",
+        "target": "/turnamen"
+      },
+      {
+        "name": "Jangan lewatkan setiap poin.",
+        "target": "#pertandingan"
+      },
+      {
+        "name": "Daftarkan tim lebih mudah.",
+        "target": "/turnamen"
+      },
+      {
+        "name": "Masuk sebagai panitia",
+        "target": "/login"
+      }
+    ],
+    "pertandingan": 1,
+    "tentang": 1,
+    "turnamen": 1
+  },
+  "clicks": [
+    {
+      "id": "jadwal-hasil",
+      "hash": "#jadwal-hasil",
+      "active": "location"
+    },
+    {
+      "id": "bagan",
+      "hash": "#bagan",
+      "active": "location"
+    },
+    {
+      "id": "peserta",
+      "hash": "#peserta",
+      "active": "location"
+    },
+    {
+      "id": "informasi",
+      "hash": "#informasi",
+      "active": "location"
+    },
+    {
+      "id": "ringkasan",
+      "hash": "#ringkasan",
+      "active": "location"
+    },
+    {
+      "name": "Bagikan QR",
+      "opened": true
+    },
+    {
+      "name": "Bagikan turnamen",
+      "opened": true
+    }
+  ],
+  "a11y": [
+    {
+      "url": "/",
+      "landmarks": 1,
+      "labels": [],
+      "smallVisibleTargets": []
+    },
+    {
+      "url": "/turnamen",
+      "landmarks": 1,
+      "labels": [
+        true,
+        true
+      ],
+      "smallVisibleTargets": []
+    },
+    {
+      "url": "/turnamen/voli-antar-desa-2026",
+      "landmarks": 1,
+      "labels": [],
+      "smallVisibleTargets": []
+    },
+    {
+      "url": "/turnamen/voli-antar-desa-2026/daftar",
+      "landmarks": 1,
+      "labels": [],
+      "smallVisibleTargets": []
+    },
+    {
+      "url": "/login",
+      "landmarks": 1,
+      "labels": [
+        true,
+        true
+      ],
+      "smallVisibleTargets": []
+    },
+    {
+      "url": "/register",
+      "landmarks": 1,
+      "labels": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "smallVisibleTargets": []
+    }
+  ],
+  "historyBack": "#informasi",
+  "registrationSchedule": "#jadwal-hasil"
+}

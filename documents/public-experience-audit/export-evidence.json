@@ -1,0 +1,289 @@
+{
+  "Poster-QR-voli-antar-desa-2026-bracket.png": {
+    "bytes": 56154,
+    "pixels": [
+      1132,
+      594
+    ],
+    "qrDecoded": [
+      "http://localhost:3000/turnamen/voli-antar-desa-2026#bagan"
+    ]
+  },
+  "Poster-QR-voli-antar-desa-2026-registration.png": {
+    "bytes": 57364,
+    "pixels": [
+      1132,
+      594
+    ],
+    "qrDecoded": [
+      "http://localhost:3000/turnamen/voli-antar-desa-2026/daftar"
+    ]
+  },
+  "Poster-QR-voli-antar-desa-2026-tournament.png": {
+    "bytes": 53399,
+    "pixels": [
+      1132,
+      594
+    ],
+    "qrDecoded": [
+      "http://localhost:3000/turnamen/voli-antar-desa-2026"
+    ]
+  },
+  "qr-print-preview.pdf": {
+    "bytes": 22658,
+    "pages": [
+      {
+        "widthPt": 596,
+        "heightPt": 843,
+        "matchNumbers": [],
+        "paths": 2,
+        "fonts": [
+          "AAAAAA+Sora-Regular",
+          "BAAAAA+Sora-Regular"
+        ],
+        "imageCount": 1,
+        "outsideWords": 0,
+        "footerApproved": false,
+        "footerOld": false,
+        "rounds": [],
+        "participantList": false,
+        "qrDecoded": [
+          "http://localhost:3000/turnamen/voli-antar-desa-2026/daftar"
+        ]
+      },
+      {
+        "widthPt": 596,
+        "heightPt": 843,
+        "matchNumbers": [],
+        "paths": 2,
+        "fonts": [
+          "AAAAAA+Sora-Regular",
+          "BAAAAA+Sora-Regular"
+        ],
+        "imageCount": 1,
+        "outsideWords": 0,
+        "footerApproved": false,
+        "footerOld": false,
+        "rounds": [],
+        "participantList": false,
+        "qrDecoded": [
+          "http://localhost:3000/turnamen/voli-antar-desa-2026/daftar"
+        ]
+      }
+    ]
+  },
+  "QR-voli-antar-desa-2026-bracket.png": {
+    "bytes": 8613,
+    "pixels": [
+      480,
+      480
+    ],
+    "qrDecoded": [
+      "http://localhost:3000/turnamen/voli-antar-desa-2026#bagan"
+    ]
+  },
+  "QR-voli-antar-desa-2026-registration.png": {
+    "bytes": 8501,
+    "pixels": [
+      480,
+      480
+    ],
+    "qrDecoded": [
+      "http://localhost:3000/turnamen/voli-antar-desa-2026/daftar"
+    ]
+  },
+  "QR-voli-antar-desa-2026-tournament.png": {
+    "bytes": 8472,
+    "pixels": [
+      480,
+      480
+    ],
+    "qrDecoded": [
+      "http://localhost:3000/turnamen/voli-antar-desa-2026"
+    ]
+  },
+  "turnamen-voli-antar-desa-cup-2026-bagan-digital-lagakami.pdf": {
+    "bytes": 836213,
+    "pages": [
+      {
+        "widthPt": 1066,
+        "heightPt": 1201,
+        "matchNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "paths": 97,
+        "fonts": [
+          "Sora"
+        ],
+        "imageCount": 2,
+        "outsideWords": 0,
+        "footerApproved": true,
+        "footerOld": false,
+        "rounds": [
+          "SEMIFINAL",
+          "PEREMPAT FINAL",
+          "BABAK 16 BESAR",
+          "FINAL"
+        ],
+        "participantList": true,
+        "qrDecoded": null
+      }
+    ]
+  },
+  "turnamen-voli-antar-desa-cup-2026-bagan-print-lagakami.pdf": {
+    "bytes": 843410,
+    "pages": [
+      {
+        "widthPt": 1066,
+        "heightPt": 1201,
+        "matchNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15
+        ],
+        "paths": 97,
+        "fonts": [
+          "Sora"
+        ],
+        "imageCount": 2,
+        "outsideWords": 0,
+        "footerApproved": true,
+        "footerOld": false,
+        "rounds": [
+          "SEMIFINAL",
+          "PEREMPAT FINAL",
+          "BABAK 16 BESAR",
+          "FINAL"
+        ],
+        "participantList": true,
+        "qrDecoded": null
+      },
+      {
+        "widthPt": 595,
+        "heightPt": 842,
+        "matchNumbers": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ],
+        "paths": 34,
+        "fonts": [
+          "Sora"
+        ],
+        "imageCount": 2,
+        "outsideWords": 0,
+        "footerApproved": true,
+        "footerOld": false,
+        "rounds": [
+          "BABAK 16 BESAR"
+        ],
+        "participantList": false,
+        "qrDecoded": null
+      },
+      {
+        "widthPt": 595,
+        "heightPt": 842,
+        "matchNumbers": [
+          9,
+          10,
+          11,
+          12,
+          13,
+          14
+        ],
+        "paths": 10,
+        "fonts": [
+          "Sora"
+        ],
+        "imageCount": 2,
+        "outsideWords": 0,
+        "footerApproved": true,
+        "footerOld": false,
+        "rounds": [
+          "PEREMPAT FINAL",
+          "FINAL"
+        ],
+        "participantList": false,
+        "qrDecoded": null
+      },
+      {
+        "widthPt": 595,
+        "heightPt": 842,
+        "matchNumbers": [
+          13,
+          14,
+          15
+        ],
+        "paths": 6,
+        "fonts": [
+          "Sora"
+        ],
+        "imageCount": 2,
+        "outsideWords": 0,
+        "footerApproved": true,
+        "footerOld": false,
+        "rounds": [
+          "SEMIFINAL",
+          "FINAL"
+        ],
+        "participantList": false,
+        "qrDecoded": null
+      },
+      {
+        "widthPt": 595,
+        "heightPt": 842,
+        "matchNumbers": [
+          15
+        ],
+        "paths": 4,
+        "fonts": [
+          "Sora"
+        ],
+        "imageCount": 2,
+        "outsideWords": 0,
+        "footerApproved": true,
+        "footerOld": false,
+        "rounds": [
+          "FINAL"
+        ],
+        "participantList": false,
+        "qrDecoded": null
+      }
+    ]
+  }
+}

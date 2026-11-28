@@ -1,0 +1,176 @@
+{
+  "name": "LAGAKAMI Tournament Match Center Handoff",
+  "notes": "Reference prototype and screenshots are simulations, not production data.",
+  "files": [
+    {
+      "path": "DESIGN_SPEC.md",
+      "bytes": 7083,
+      "sha256": "9aa365bc12ef57b5de96dc2ddc5e97da51ff060d252dfa2aed1617b93e6c5125"
+    },
+    {
+      "path": "IMPLEMENTATION_PROMPT.md",
+      "bytes": 3541,
+      "sha256": "c7bb7360afb888df40c75b890e8f87f4364444745573db37b863e3e1ae19c499"
+    },
+    {
+      "path": "QA_CHECKLIST.md",
+      "bytes": 2523,
+      "sha256": "1247c7bdd386e4ec1971369218828a5a0f133fd8d091e2967009edb7e192171a"
+    },
+    {
+      "path": "START_HERE.md",
+      "bytes": 1688,
+      "sha256": "61f1ef89e3a9c7031368e872a0b14faf7c329a8000a7c027508c6224e3242dd5"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/court-grid.svg",
+      "bytes": 409,
+      "sha256": "034277a1b128e6dca71bbaa19670cf5b3897ecef4154117ac94c740dbc3c6e95"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/module-pattern.svg",
+      "bytes": 708,
+      "sha256": "e05fce679c182a8a83f7d3c130e4901c7024611f24d5ac5a2b8ec541c5558998"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/motion-accent.svg",
+      "bytes": 228,
+      "sha256": "f5d01469e2be8308569e0621551856c78a5d63ca2d8e7d3a6d0ddabd8ba96e61"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/supergraphic-outline.svg",
+      "bytes": 554,
+      "sha256": "338a7148d03e2b8c8fbc9207e50b78231f793107f13e2395aed20b374aef26a0"
+    },
+    {
+      "path": "assets/public/lagakami/graphics/supergraphic.svg",
+      "bytes": 538,
+      "sha256": "2d770d53b87cd80ec8019e857e73746bda9b29f580d3bbfed83fad869665f60a"
+    },
+    {
+      "path": "assets/public/lagakami/icons/favicon.ico",
+      "bytes": 20630,
+      "sha256": "0fc9a6646987219adfb6f57d01f5fbcd96c1577750de7f1218e79df2150086ab"
+    },
+    {
+      "path": "assets/public/lagakami/icons/favicon.svg",
+      "bytes": 563,
+      "sha256": "bbfb9f23e303a376c80b0b10a0b8e11ab540d1c8fd17fb42db987d083c9ef3b2"
+    },
+    {
+      "path": "assets/public/lagakami/ivory-rally-hero.webp",
+      "bytes": 114660,
+      "sha256": "93ad57ab4cbaf3010cb43ed2f823366329207f8e207435fe983a2fcdd5b426bb"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-dark.svg",
+      "bytes": 1317,
+      "sha256": "1254c59dd4d319147c83561481cb392b449b16b6fa9975c982e908d379526482"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-horizontal-light.svg",
+      "bytes": 1317,
+      "sha256": "7d4a66a2687f9be9c74ba71d443c66807cc45b9799e8b80ec83b4f964b945435"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-primary-dark.svg",
+      "bytes": 14091,
+      "sha256": "8c2070d2f023ce351425772a52de2405a1ff1c2cd066911114e466e2190a16b2"
+    },
+    {
+      "path": "assets/public/lagakami/logos/logo-primary-light.svg",
+      "bytes": 14091,
+      "sha256": "25572e27179d517fd01fbb344a391af29cb14eed7ece18400daebc73bc8076be"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/bracket.svg",
+      "bytes": 297,
+      "sha256": "229fb39e6ab00188336ffff5870b4229c792c144921fb7f4115aad12049d470d"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/calendar.svg",
+      "bytes": 333,
+      "sha256": "bc9d532eac3eeef21046f6ecf874b1496d295d919efbf934768a56382569f592"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/registration.svg",
+      "bytes": 330,
+      "sha256": "7ad1dc0f931f497738a2fcca6447d67fb202b45dc3308e9796c5cbd6e943c18d"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/score.svg",
+      "bytes": 317,
+      "sha256": "9cd6fbcaf8558e7747d13038d5313d5a83b819e24fed0fcc05ae275f575044bd"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/teams.svg",
+      "bytes": 329,
+      "sha256": "f02cefcd2977d7c2bafbb4fbd5a0eae7c71aa882593c4ae86ad41cbbbf727e7a"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/tournament.svg",
+      "bytes": 328,
+      "sha256": "c6837a6a715a0164b285a77cc219520bb511d751a1446d6e99591d782202b503"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/volleyball.svg",
+      "bytes": 381,
+      "sha256": "3d4f3aef93f4fde3747ec493b75d5d64ff97db925eb9a1d239770d698438d326"
+    },
+    {
+      "path": "assets/public/lagakami/sport-icons/wallet.svg",
+      "bytes": 322,
+      "sha256": "30b4cc572e2b40b4d747cc8af3f609eee796815c10f0f25bbe709897078ac31b"
+    },
+    {
+      "path": "reference/LAGAKAMI-Tournament-Match-Center.html",
+      "bytes": 531246,
+      "sha256": "84dc925aaf931ef17714a3288026baa145be32deb45355bb5f70ada6d6c44d80"
+    },
+    {
+      "path": "reference/brand-preview.png",
+      "bytes": 136152,
+      "sha256": "5afec0df65cd3dcb9be4a01aec847e2a7ca6308050b39d8c42aeb8172043478c"
+    },
+    {
+      "path": "reference/brand-tokens-original.css",
+      "bytes": 639,
+      "sha256": "9e5d54f15edd83fde816ed228cf759578cbd6e537ab02811c924778aca0f99dc"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Tournament-QR.png",
+      "bytes": 33202,
+      "sha256": "0ad600107d1a37488f81fb4f5d32df31ecdc40275f961c75f85bb56b34c47f3a"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Tournament-bracket.png",
+      "bytes": 62454,
+      "sha256": "6627280f09a87d2252b32d174d243582d4dc5ce463068e4b61fd5ac3fb549a94"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Tournament-desktop-full.png",
+      "bytes": 570269,
+      "sha256": "0af9a0b760f1e5da5a2234e3a30763fea03ba568b8376c6b09f5d95692a444d5"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Tournament-desktop.png",
+      "bytes": 480102,
+      "sha256": "453a503e5bdae4f45edb250704ed0bfb4d0457d18bd8c5e90b85c1dc674656ad"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Tournament-mobile-bracket.png",
+      "bytes": 46542,
+      "sha256": "5bda0bb003a89669ce6a52fd98723a6124442072b964261627d04dcfa83744af"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Tournament-mobile-full.png",
+      "bytes": 262739,
+      "sha256": "48b3f3fe7fbeaaacbad402c2491bbb354cf97a7c341d0e99208f83968cb1c6f3"
+    },
+    {
+      "path": "reference/visual/LAGAKAMI-Tournament-mobile.png",
+      "bytes": 166277,
+      "sha256": "57db642ee710dc8ac4956fedc34640ae2257c987abd6045d64c5c8086f99fabe"
+    }
+  ]
+}

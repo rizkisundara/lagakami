@@ -1,0 +1,15 @@
+/* Reference only. Map to existing scoped auth design tokens. */
+.lk-auth {
+  --lk-ink: #0B0F14;
+  --lk-lime: #A6FF00;
+  --lk-ivory: #F5F6F7;
+  --lk-paper: #FBFBF9;
+  --lk-muted: #59646D;
+  --lk-line: #DCE0E3;
+  --lk-auth-ease: cubic-bezier(.22,1,.36,1);
+  --lk-auth-font: Sora, Inter, Arial, sans-serif;
+  --lk-auth-input-height: 51px;
+  --lk-auth-form-max: 430px;
+  --lk-auth-panel-radius: 22px;
+  --lk-auth-control-radius: 9px;
+}

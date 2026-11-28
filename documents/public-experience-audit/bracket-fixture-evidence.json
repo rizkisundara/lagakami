@@ -1,0 +1,31 @@
+{
+  "cases": {
+    "export-32": {
+      "status": "PASS",
+      "value": {
+        "cards": 31,
+        "docWidth": 390,
+        "canvas": {
+          "width": 1302,
+          "view": 330
+        },
+        "championPanelCount": 1,
+        "filename": "fixture-32-slot-print.pdf"
+      }
+    },
+    "export-64": {
+      "status": "PASS",
+      "value": {
+        "cards": 63,
+        "docWidth": 390,
+        "canvas": {
+          "width": 1562,
+          "view": 330
+        },
+        "championPanelCount": 1,
+        "filename": "fixture-64-slot-print.pdf"
+      }
+    }
+  },
+  "perf": []
+}

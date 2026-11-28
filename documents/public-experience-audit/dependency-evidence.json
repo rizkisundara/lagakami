@@ -1,0 +1,162 @@
+{
+    "counts":  {
+                   "info":  0,
+                   "low":  1,
+                   "moderate":  8,
+                   "high":  12,
+                   "critical":  1,
+                   "total":  22
+               },
+    "packages":  [
+                     {
+                         "package":  "@hono/node-server",
+                         "severity":  "moderate",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "@modelcontextprotocol/sdk",
+                         "severity":  "high",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "@prisma/config",
+                         "severity":  "high",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "@ts-morph/common",
+                         "severity":  "moderate",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "body-parser",
+                         "severity":  "high",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "deepmerge-ts",
+                         "severity":  "high",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "dompurify",
+                         "severity":  "low",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "effect",
+                         "severity":  "high",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "fast-uri",
+                         "severity":  "moderate",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "hono",
+                         "severity":  "moderate",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "ip-address",
+                         "severity":  "moderate",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "minimatch",
+                         "severity":  "moderate",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "next",
+                         "severity":  "critical",
+                         "direct":  true
+                     },
+                     {
+                         "package":  "prisma",
+                         "severity":  "high",
+                         "direct":  true
+                     },
+                     {
+                         "package":  "qs",
+                         "severity":  "moderate",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "shadcn",
+                         "severity":  "high",
+                         "direct":  true
+                     },
+                     {
+                         "package":  "sharp",
+                         "severity":  "high",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "source-map-js",
+                         "severity":  "high",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "systeminformation",
+                         "severity":  "high",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "ts-morph",
+                         "severity":  "moderate",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "undici",
+                         "severity":  "high",
+                         "direct":  false
+                     },
+                     {
+                         "package":  "zod",
+                         "severity":  "high",
+                         "direct":  true
+                     }
+                 ],
+    "next":  {
+                 "range":  "16.0.0 - 16.4.4",
+                 "fix":  {
+                             "name":  "next",
+                             "version":  "16.4.6",
+                             "isSemVerMajor":  false
+                         },
+                 "advisories":  [
+                                    {
+                                        "title":  "Next.js: Remote Code Execution in next/og ImageResponse",
+                                        "severity":  "critical",
+                                        "url":  "https://github.com/advisories/GHSA-vcvr-r3jv-pc5j",
+                                        "range":  "\u003e=16.2.0 \u003c16.3.6"
+                                    },
+                                    {
+                                        "title":  "Next.js has Server-Side Request Forgery in Image Optimization",
+                                        "severity":  "high",
+                                        "url":  "https://github.com/advisories/GHSA-cjq9-62q9-8jv4",
+                                        "range":  "\u003e=16.0.0 \u003c16.3.8"
+                                    },
+                                    {
+                                        "title":  "Next.js: Unauthenticated Remote Code Execution in Image Optimization API when SVG files are used",
+                                        "severity":  "critical",
+                                        "url":  "https://github.com/advisories/GHSA-2464-fhr4-w9xw",
+                                        "range":  "\u003e=16.0.0 \u003c=16.4.0"
+                                    },
+                                    {
+                                        "title":  "Next.js: Denial of Service in App Router using Server Actions",
+                                        "severity":  "high",
+                                        "url":  "https://github.com/advisories/GHSA-p3m5-59mp-jv5r",
+                                        "range":  "\u003e=16.0.0 \u003c=16.4.0"
+                                    },
+                                    {
+                                        "title":  "Next.js: Unauthenticated Remote Code Execution in `use cache` functions returning typed arrays",
+                                        "severity":  "critical",
+                                        "url":  "https://github.com/advisories/GHSA-673q-mjm6-r5xr",
+                                        "range":  "\u003e=16.0.0 \u003c=16.4.0"
+                                    }
+                                ]
+             }
+}

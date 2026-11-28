@@ -1,0 +1,123 @@
+{
+  "/login": {
+    "firstSubmitMethod": "GET",
+    "urlParameterNames": [
+      "email",
+      "password"
+    ]
+  },
+  "/register": {
+    "firstSubmitMethod": "GET",
+    "urlParameterNames": [
+      "fullName",
+      "email",
+      "password",
+      "confirmPassword"
+    ]
+  },
+  "/-styles": {
+    "faces": [
+      "Archivo Black",
+      "Plus Jakarta Sans",
+      "Plus Jakarta Sans"
+    ],
+    "heading": "Sora, Inter, Arial, sans-serif",
+    "footer": "\"Archivo Black\", \"Archivo Black Fallback\", sans-serif",
+    "animations": [
+      "rally-mask",
+      "none",
+      "none",
+      "rally-mask",
+      "none",
+      "none"
+    ],
+    "mainCount": 1
+  },
+  "/-reduced": [
+    "none",
+    "none",
+    "none",
+    "none",
+    "none",
+    "none"
+  ],
+  "/turnamen-styles": {
+    "faces": [
+      "Archivo Black"
+    ],
+    "heading": "Sora, Inter, Arial, sans-serif",
+    "footer": "\"Archivo Black\", \"Archivo Black Fallback\", sans-serif",
+    "animations": [],
+    "mainCount": 1
+  },
+  "/turnamen-reduced": [],
+  "/turnamen/voli-antar-desa-2026-styles": {
+    "faces": [
+      "Plus Jakarta Sans",
+      "Rally Sora",
+      "Rally Sora",
+      "Rally Sora",
+      "Rally Sora"
+    ],
+    "heading": "\"Rally Sora\", Sora, Inter, Arial, sans-serif",
+    "footer": "\"Rally Sora\", Sora, Inter, Arial, sans-serif",
+    "animations": [
+      "mc-camera"
+    ],
+    "mainCount": 1
+  },
+  "/turnamen/voli-antar-desa-2026-reduced": [
+    "none"
+  ],
+  "/login-styles": {
+    "faces": [
+      "Plus Jakarta Sans",
+      "Locker Sora",
+      "Locker Sora"
+    ],
+    "heading": "\"Locker Sora\", Arial, sans-serif",
+    "footer": null,
+    "animations": [
+      "lk-auth-reveal",
+      "lk-auth-reveal"
+    ],
+    "mainCount": 1
+  },
+  "/login-reduced": [
+    "lk-auth-reveal",
+    "lk-auth-reveal"
+  ],
+  "modalTab": [
+    {
+      "tag": "DIV",
+      "inside": true,
+      "documentFocused": true
+    },
+    {
+      "tag": "BODY",
+      "inside": false,
+      "documentFocused": false
+    },
+    {
+      "tag": "BUTTON",
+      "inside": true,
+      "documentFocused": true
+    },
+    {
+      "tag": "DIV",
+      "inside": true,
+      "documentFocused": true
+    },
+    {
+      "tag": "BODY",
+      "inside": false,
+      "documentFocused": false
+    },
+    {
+      "tag": "BUTTON",
+      "inside": true,
+      "documentFocused": true
+    }
+  ],
+  "focusRestored": true
+}

@@ -1,0 +1,35 @@
+# Design specification — Tournament Match Center / Ivory Rally
+
+## Design lock
+- LAGAKAMI Liga Module, Arena Black `#0B0F14`, Lime Sport `#A6FF00`, Ivory `#F5F6F7`; surface `#FFFFFF`, muted `#59636D`, border `#DFE3E7`, focus `#286BCE`.
+- Sora, fallback Inter/Arial/sans-serif. Pakai font yang sudah terintegrasi; jangan unduh dari sumber tidak resmi. Logo adalah SVG master, bukan teks CSS.
+- Hero `ivory-rally-hero.webp` (jersey ivory nomor 10) sebagai fallback visual brand jika tidak ada poster turnamen asli yang sesuai; jangan menutup identitas poster yang diunggah panitia. Logo horizontal dark dan favicon identik dengan prototype.
+- Dark hero + light content, scoreboard gelap. Header/navigasi existing harus konsisten dengan homepage yang disetujui. Tidak perlu global reset CSS atau style override dashboard.
+- Layout referensi: container max 1320 px, desktop gutter 48 px per sisi, tablet 28 px, mobile 16 px (12 px pada layar <=350 px); kartu radius sekitar 13 px; tombol sekitar 8 px radius dan 44 px target sentuh. Sesuaikan secara lokal untuk teks panjang.
+
+## Halaman
+1. Breadcrumb/tautan kembali ke semua turnamen; judul dan identitas event dari data aktual. Hero ringkas, foto dan judul satu komposisi pada mobile, kontras cukup, jangan menjadikan hero setinggi layar. Metadata: tanggal, lokasi, status, hanya jika tersedia. CTA mengikuti status: daftar tim ketika pendaftaran memang dibuka, jadwal/hasil dan bagan sesuai ketersediaan. Jangan hardcode judul, lokasi, kategori, atau poster contoh.
+2. Ringkasan: jumlah peserta, format kompetisi, progres pertandingan, status pendaftaran. Hitung dari data valid; jangan tampilkan nilai demo atau statistik yang tidak tersedia. Jangan mengira 8 tim berarti 7 pertandingan untuk semua format.
+3. Navigasi sticky: Ringkasan, Jadwal & hasil, Bagan, Peserta, Informasi; pertahankan fungsi/filter/section asli, termasuk akses semua bagian apabila dibutuhkan. Aksi QR berbentuk tombol terpisah, bukan tab isi. Tab mobile scroll horizontal internal, indikator aktif jelas, state/URL mengikuti perilaku existing; dukung deep link asli untuk QR dan bagan. Semantik tab/aria-pressed sesuai pola, keyboard dan fokus.
+4. Ringkasan utama: pusat pertandingan, skor live aktual (jika ada), hasil terakhir, laga berikutnya, preview bagan, share dan status pendaftaran. Pada mobile live/jadwal tampil lebih awal, sidebar menjadi konten satu kolom. Tanpa pertandingan live tampilkan empty state atau laga terjadwal dengan label yang jujur. Jangan menyembunyikan pertandingan live lain jika ada lebih dari satu.
+5. Scoreboard: pisahkan poin set berjalan dan jumlah set menang, konteks babak/lapangan bila tersedia, rincian seluruh set sesuai format aktual. Gunakan angka tabular, nama tim panjang dapat wrap; jangan membatasi best of 3. Jangan menentukan pemenang dari warna atau posisi tim; status/hasil dari engine existing. Animasi perubahan angka hanya ketika data asli berubah. Tidak ada kontrol tambah poin, reset, atau edit skor pada halaman publik.
+6. Jadwal dan hasil: filter tanggal dan status yang nyata, pertandingan ditampilkan sesuai zona waktu/format existing (gunakan WIB hanya bila tepat). Detail menampilkan data yang tersedia termasuk rincian set. Jangan menciptakan waktu, tanggal, lawan, atau lapangan. Pertahankan kategori, grup, babak dan aksi asli bila ada.
+7. Bagan: gunakan struktur aktual, tidak hardcode single elimination, delapan tim, atau jalur menuju final. Reuse renderer/data existing; bila sesuai tambahkan pilih pertandingan, highlight jalur aktual, zoom +/−/reset, area scroll horizontal internal. Pertahankan akses bracket/QR, ekspor atau fitur existing. Pastikan hubungan antar-node benar, tidak putus ketika zoom. Nama tim panjang terbaca dan ada alternatif akses keyboard. Jangan menebak pemenang/slot kosong.
+8. Peserta: daftar tim dan pencarian dari data aktual, bukan data demo. Jangan tampilkan nomor kontak atau data privat yang tidak boleh dilihat publik. Informasi turnamen: deskripsi, peraturan, lokasi, kontak resmi, pendaftaran dari data dan izin existing; sembunyikan informasi yang tidak tersedia secara wajar.
+9. Pendaftaran: pertahankan CTA, field, server-side validation, akses langsung, status pendaftaran, biaya, kontak WhatsApp dan konfirmasi Phase 03. Bedakan registrasi dan pembayaran. Kondisi gratis/berbayar, dibuka/ditutup/kuota penuh mengikuti aturan existing. Jangan ubah schema untuk kebutuhan visual.
+10. QR: gunakan komponen/library QR existing untuk URL canonical turnamen yang benar, termasuk deep link bagan yang benar-benar berfungsi. Ikuti origin yang sesuai lingkungan/proxy konfigurasi existing. QR publik tidak boleh berisi token rahasia/admin, slug hardcode, localhost di deployment publik, atau example.org. Jaga foreground hitam dan background putih, quiet zone minimal empat modul, tidak overlay logo/gradient. Salin tautan/unduh PNG sesuai kemampuan browser; QR di ponsel segera terlihat, dialog dapat ditutup via Esc, fokus kembali, accessible. Pertahankan fungsi existing bila berbeda dari demo.
+
+## Copywriting
+- "Pusat pertandingan" / "Skor, jadwal, dan hasil dalam satu tempat."
+- "Laga berikutnya" / "Hasil terakhir" / "Jadwal & hasil pertandingan".
+- "Selangkah menuju juara." untuk preview bagan bila konteks sesuai.
+- "Bagikan turnamen" atau "Bagikan bagan" untuk aksi. "Ajak mereka ke arena." hanya teks pendukung, bukan label aksi.
+- "Pendaftaran sudah ditutup" hanya jika aturan bisnis menyatakan tutup; "Tim peserta sudah ditetapkan" hanya jika benar. Jangan memakai kalimat ini untuk draft/kuota penuh secara otomatis.
+- "Dukung tim desamu. Pantau laga hingga final." hanya cocok untuk konteks antardesa; fallback umum "Dukung tim favoritmu. Pantau laga hingga final." bila relevan.
+- Teks label/CTA Bahasa Indonesia, ringkas. Istilah live score dapat dipakai bila konsisten. Gunakan status teks, bukan warna saja. Hilangkan seluruh label SIMULASI/PRATINJAU dan branding preview pada implementasi nyata; jangan menghilangkan status asli.
+
+## Motion
+Ambil referensi dari CSS dan perilaku prototype, port ke pola React/Next yang ada. Hero camera scale 1.06→1 selama 1650 ms, intro copy 780 ms (aksi delay 150 ms), easing `cubic-bezier(.22,1,.36,1)`. Intro sekali per kunjungan; perubahan tab ringan, animasi angka sekitar beberapa ratus ms, konektor bagan sesuai jalur nyata; transisi tombol sekitar 180–220 ms. Gunakan transform/opacity, hindari layout thrash, loop dekoratif, dan dependency baru jika tidak perlu. Konten/CTA tetap bisa dipakai saat animasi, skor tidak tertunda. Reduced motion wajib mematikan animasi non-esensial. Tidak ada simulasi skor atau mutasi data dalam animasi.
+
+## Batasan
+Prototype adalah referensi visual interaktif, bukan source code aplikasi, dan tidak membuktikan kondisi route localhost saat ini. Jika fitur existing tidak direpresentasikan, pertahankan dan sesuaikan stylenya. Jika fitur visual baru memerlukan perubahan backend atau schema, dokumentasikan gap dan jangan menambahkannya diam-diam. Tidak boleh deploy, mengakses DB produksi untuk tes, atau mengklaim pengujian yang belum dijalankan.
