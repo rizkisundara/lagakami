@@ -19,7 +19,7 @@ export function ImageUpload({
   onChange,
   folder = 'tournaments',
   label = 'Logo / Poster Turnamen',
-  description = 'Unggah gambar format JPG, PNG, atau WebP (maks. 5MB).',
+  description = 'Unggah gambar JPG, PNG, atau WebP (maks. 5 MB).',
   disabled = false,
   onDeletePermanently,
 }: ImageUploadProps) {
@@ -35,9 +35,9 @@ export function ImageUpload({
     setErrorMessage(null)
 
     // Validasi tipe berkas
-    const validTypes = ['image/jpeg', 'image/png', 'image/webp', 'image/svg+xml']
+    const validTypes = ['image/jpeg', 'image/png', 'image/webp']
     if (!validTypes.includes(file.type)) {
-      setErrorMessage('Format berkas tidak didukung. Harap pilih gambar JPG, PNG, atau WebP.')
+      setErrorMessage('Format berkas tidak didukung. Pilih gambar JPG, PNG, atau WebP.')
       return
     }
 
@@ -169,7 +169,7 @@ export function ImageUpload({
       <input
         ref={fileInputRef}
         type="file"
-        accept="image/jpeg,image/png,image/webp,image/svg+xml"
+        accept="image/jpeg,image/png,image/webp"
         onChange={handleInputChange}
         disabled={disabled || isUploading || isDeleting}
         className="hidden"

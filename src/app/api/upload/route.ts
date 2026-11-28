@@ -1,136 +1,160 @@
+import { randomUUID } from 'node:crypto'
 import { NextRequest, NextResponse } from 'next/server'
-import {
-  storageClient,
-  DEFAULT_STORAGE_BUCKET,
-  deleteStorageFile,
-} from '@/lib/storage'
+import { createClient } from '@/lib/supabase/server'
+import { prisma } from '@/lib/prisma'
+import { DEFAULT_STORAGE_BUCKET, getStoragePathFromUrl } from '@/lib/storage'
 
-const ALLOWED_MIME_TYPES = [
-  'image/jpeg',
-  'image/png',
-  'image/webp',
-  'image/svg+xml',
-]
-const MAX_FILE_SIZE = 5 * 1024 * 1024 // 5 MB
+const MAX_FILE_SIZE = 5 * 1024 * 1024
+const MAX_MULTIPART_SIZE = MAX_FILE_SIZE + 64 * 1024
+const MAX_DELETE_BODY_SIZE = 8 * 1024
+const ALLOWED_FOLDERS = new Set(['tournaments/logos', 'expenses', 'payments', 'incomes'])
+const MIME_EXTENSIONS: Record<string, string> = {
+  'image/jpeg': 'jpg',
+  'image/png': 'png',
+  'image/webp': 'webp',
+}
+
+type Actor = { id: string; role: 'SUPER_ADMIN' | 'ADMIN' | 'OPERATOR' }
+
+function response(body: object, status = 200) {
+  return NextResponse.json(body, { status, headers: { 'Cache-Control': 'no-store' } })
+}
+
+function hasSameOrigin(request: NextRequest) {
+  const origin = request.headers.get('origin')
+  if (!origin) return false
+  try {
+    return new URL(origin).origin === request.nextUrl.origin
+  } catch {
+    return false
+  }
+}
+
+async function getActor(request: NextRequest): Promise<{ actor: Actor; supabase: Awaited<ReturnType<typeof createClient>> } | { error: Response }> {
+  if (!hasSameOrigin(request)) return { error: response({ success: false, error: 'Permintaan tidak diizinkan.' }, 403) }
+  try {
+    const supabase = await createClient()
+    const { data: { user }, error } = await supabase.auth.getUser()
+    if (error || !user) return { error: response({ success: false, error: 'Silakan masuk kembali.' }, 401) }
+
+    const actor = await prisma.user.findUnique({
+      where: { supabaseAuthId: user.id },
+      select: { id: true, role: true, isActive: true },
+    })
+    if (!actor?.isActive) return { error: response({ success: false, error: 'Akses tidak diizinkan.' }, 403) }
+    return { actor: { id: actor.id, role: actor.role }, supabase }
+  } catch {
+    return { error: response({ success: false, error: 'Layanan autentikasi tidak tersedia.' }, 503) }
+  }
+}
+
+async function readBoundedBody(request: NextRequest, limit: number) {
+  if (!request.body) return null
+  const reader = request.body.getReader()
+  const chunks: Uint8Array[] = []
+  let size = 0
+  while (true) {
+    const { done, value } = await reader.read()
+    if (done) break
+    size += value.byteLength
+    if (size > limit) {
+      await reader.cancel()
+      return null
+    }
+    chunks.push(value)
+  }
+  const body = new Uint8Array(size)
+  let offset = 0
+  for (const chunk of chunks) { body.set(chunk, offset); offset += chunk.byteLength }
+  return body
+}
+
+function hasValidRasterSignature(type: string, bytes: Uint8Array) {
+  if (type === 'image/jpeg') return bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
+  if (type === 'image/png') return bytes.length >= 8 && [137, 80, 78, 71, 13, 10, 26, 10].every((value, index) => bytes[index] === value)
+  if (type === 'image/webp') {
+    return bytes.length >= 12 && String.fromCharCode(...bytes.slice(0, 4)) === 'RIFF' &&
+      String.fromCharCode(...bytes.slice(8, 12)) === 'WEBP'
+  }
+  return false
+}
+
+function safeStoragePath(path: string) {
+  const parts = path.split('/')
+  return parts.length >= 3 && parts.slice(0, -1).every(part => /^[a-zA-Z0-9_-]+$/.test(part)) &&
+    /^[a-zA-Z0-9_-]+\.(jpg|png|webp)$/.test(parts.at(-1) || '')
+}
 
 export async function POST(request: NextRequest) {
+  const access = await getActor(request)
+  if ('error' in access) return access.error
+
   try {
-    const formData = await request.formData()
-    const file = formData.get('file') as File | null
-    const folder = (formData.get('folder') as string) || 'tournaments'
+    const body = await readBoundedBody(request, MAX_MULTIPART_SIZE)
+    if (!body) return response({ success: false, error: 'Ukuran berkas melebihi batas maksimal 5 MB.' }, 413)
+    const formData = await new Response(body, {
+      headers: { 'content-type': request.headers.get('content-type') || '' },
+    }).formData()
+    const entry = formData.get('file')
+    const folderValue = formData.get('folder')
+    const folder = typeof folderValue === 'string' ? folderValue : 'tournaments/logos'
+    if (!(entry instanceof File) || !entry.size) return response({ success: false, error: 'Pilih berkas gambar terlebih dahulu.' }, 400)
+    if (!ALLOWED_FOLDERS.has(folder)) return response({ success: false, error: 'Tujuan unggahan tidak valid.' }, 400)
+    if (entry.size > MAX_FILE_SIZE) return response({ success: false, error: 'Ukuran berkas melebihi batas maksimal 5 MB.' }, 413)
 
-    if (!file) {
-      return NextResponse.json(
-        { success: false, error: 'Tidak ada berkas yang dipilih.' },
-        { status: 400 }
-      )
+    const extension = MIME_EXTENSIONS[entry.type]
+    const bytes = new Uint8Array(await entry.arrayBuffer())
+    if (!extension || !hasValidRasterSignature(entry.type, bytes)) {
+      return response({ success: false, error: 'Gunakan gambar JPG, PNG, atau WebP yang valid.' }, 415)
     }
 
-    // Validasi tipe berkas
-    if (!ALLOWED_MIME_TYPES.includes(file.type)) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'Format berkas tidak didukung. Harap unggah format JPG, PNG, WebP, atau SVG.',
-        },
-        { status: 400 }
-      )
-    }
-
-    // Validasi ukuran berkas
-    if (file.size > MAX_FILE_SIZE) {
-      return NextResponse.json(
-        {
-          success: false,
-          error: 'Ukuran berkas melebihi batas maksimal 5 MB.',
-        },
-        { status: 400 }
-      )
-    }
-
-    // Ekstrak ekstensi berkas
-    const ext = file.name.split('.').pop()?.toLowerCase() || 'png'
-    const randomSuffix = Math.random().toString(36).substring(2, 10)
-    const fileName = `${folder}/${Date.now()}-${randomSuffix}.${ext}`
-
-    // Konversi file ke buffer
-    const arrayBuffer = await file.arrayBuffer()
-    const buffer = Buffer.from(arrayBuffer)
-
-    // Unggah ke Supabase Storage
-    const { data: uploadData, error: uploadError } = await storageClient.storage
-      .from(DEFAULT_STORAGE_BUCKET)
-      .upload(fileName, buffer, {
-        contentType: file.type,
-        upsert: true,
-      })
-
-    if (uploadError) {
-      console.error('Supabase storage upload error:', uploadError)
-      return NextResponse.json(
-        {
-          success: false,
-          error: `Gagal mengunggah berkas ke penyimpanan: ${uploadError.message}`,
-        },
-        { status: 500 }
-      )
-    }
-
-    // Dapatkan URL publik berkas
-    const { data: publicUrlData } = storageClient.storage
-      .from(DEFAULT_STORAGE_BUCKET)
-      .getPublicUrl(uploadData.path)
-
-    return NextResponse.json({
-      success: true,
-      url: publicUrlData.publicUrl,
-      fileName,
+    const path = `${folder}/${access.actor.id}/${randomUUID()}.${extension}`
+    const { data, error } = await access.supabase.storage.from(DEFAULT_STORAGE_BUCKET).upload(path, bytes, {
+      contentType: entry.type,
+      upsert: false,
     })
-  } catch (err: unknown) {
-    console.error('API Upload error:', err)
-    return NextResponse.json(
-      {
-        success: false,
-        error: err instanceof Error ? err.message : 'Terjadi kesalahan pada server saat mengunggah berkas.',
-      },
-      { status: 500 }
-    )
+    if (error || !data) return response({ success: false, error: 'Berkas gagal disimpan. Coba lagi.' }, 502)
+
+    const { data: publicData } = access.supabase.storage.from(DEFAULT_STORAGE_BUCKET).getPublicUrl(data.path)
+    return response({ success: true, url: publicData.publicUrl, fileName: data.path })
+  } catch {
+    return response({ success: false, error: 'Berkas gagal diproses. Periksa format dan ukurannya.' }, 400)
   }
 }
 
 export async function DELETE(request: NextRequest) {
+  const access = await getActor(request)
+  if ('error' in access) return access.error
   try {
-    const body = await request.json()
-    const target = body.url || body.path
+    const bytes = await readBoundedBody(request, MAX_DELETE_BODY_SIZE)
+    if (!bytes) return response({ success: false, error: 'Permintaan terlalu besar.' }, 413)
+    const body: unknown = JSON.parse(new TextDecoder().decode(bytes))
+    if (!body || typeof body !== 'object') return response({ success: false, error: 'Path berkas tidak valid.' }, 400)
+    const target = 'url' in body && typeof body.url === 'string' ? body.url
+      : 'path' in body && typeof body.path === 'string' ? body.path : null
+    if (!target) return response({ success: false, error: 'Path berkas tidak valid.' }, 400)
 
-    if (!target || typeof target !== 'string') {
-      return NextResponse.json(
-        { success: false, error: 'URL atau path berkas harus disertakan.' },
-        { status: 400 }
-      )
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL
+    if (target.startsWith('http://') || target.startsWith('https://')) {
+      if (!supabaseUrl || new URL(target).origin !== new URL(supabaseUrl).origin) {
+        return response({ success: false, error: 'Path berkas tidak valid.' }, 400)
+      }
+    }
+    const path = getStoragePathFromUrl(target)
+    if (!path || !safeStoragePath(path) || ![...ALLOWED_FOLDERS].some(folder => path.startsWith(folder + '/'))) {
+      return response({ success: false, error: 'Path berkas tidak valid.' }, 400)
     }
 
-    const result = await deleteStorageFile(target)
-
-    if (!result.success) {
-      return NextResponse.json(
-        { success: false, error: result.error || 'Gagal menghapus berkas dari penyimpanan.' },
-        { status: 500 }
-      )
+    const ownerId = path.split('/').at(-2)
+    const isAdministrator = access.actor.role === 'ADMIN' || access.actor.role === 'SUPER_ADMIN'
+    if (!isAdministrator && ownerId !== access.actor.id) {
+      return response({ success: false, error: 'Anda tidak memiliki akses ke berkas ini.' }, 403)
     }
 
-    return NextResponse.json({
-      success: true,
-      message: 'Berkas berhasil dihapus permanen dari penyimpanan.',
-    })
-  } catch (err: unknown) {
-    console.error('API Delete storage error:', err)
-    return NextResponse.json(
-      {
-        success: false,
-        error: err instanceof Error ? err.message : 'Terjadi kesalahan saat menghapus berkas.',
-      },
-      { status: 500 }
-    )
+    const { error } = await access.supabase.storage.from(DEFAULT_STORAGE_BUCKET).remove([path])
+    if (error) return response({ success: false, error: 'Berkas gagal dihapus. Coba lagi.' }, 502)
+    return response({ success: true, message: 'Berkas berhasil dihapus.' })
+  } catch {
+    return response({ success: false, error: 'Permintaan penghapusan berkas tidak valid.' }, 400)
   }
 }

@@ -2,7 +2,6 @@
 'use server'
 
 import { revalidatePath, updateTag } from 'next/cache'
-import { redirect } from 'next/navigation'
 import { CACHE_TAGS } from '@/constants/cache-tags'
 
 import { createClient } from '@/lib/supabase/server'
